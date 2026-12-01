@@ -12,6 +12,6 @@
 
 - **Symptom:** `npx tsc --noEmit` failed with an error.
 - **Investigation:** The console produced error TS2741: `Property 'summary' is missing in type '{...}' but required in type 'Project'.` at `src/data/site.ts` line 102.
-- **Root cause:** `project` is typed as `Project[]`, so every object in it must have all required fields. `summary` is required because it has no `?` (optional field).
+- **Root cause:** `projects` is typed as `Project[]`, so every object in it must have all required fields. `summary` is required because it has no `?` (optional field).
 - **Fix:** Added `summary` back. `npx tsc --noEmit` printed nothing, so there are no errors.
 - **Lesson / next time:** TypeScript catches a missing required field at build time, before any visitor sees a broken page. `npm run build` runs the same check, so CI will block this too.
