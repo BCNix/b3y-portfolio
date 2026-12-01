@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { profile, projects } from "@/data/site";
+import ProjectCard from "@/components/ProjectCard";
 
 export default function HomePage() {
   return (
@@ -11,8 +11,7 @@ export default function HomePage() {
       <ul>
         {projects.map((project) => (
           <li key={project.slug}>
-            <Link href={`/projects/${project.slug}/`}>{project.title}</Link>
-            <p>{project.summary}</p>
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>

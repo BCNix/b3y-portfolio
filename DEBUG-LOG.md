@@ -15,3 +15,11 @@
 - **Root cause:** `projects` is typed as `Project[]`, so every object in it must have all required fields. `summary` is required because it has no `?` (optional field).
 - **Fix:** Added `summary` back. `npx tsc --noEmit` printed nothing, so there are no errors.
 - **Lesson / next time:** TypeScript catches a missing required field at build time, before any visitor sees a broken page. `npm run build` runs the same check, so CI will block this too.
+
+## 2026-12-01: Passing the wrong prop type to a component fails the type check (deliberate break)
+
+- **Symptom:** `npx tsc --noEmit` failed with an error.
+- **Investigation:** The console produced error TS2322: `Type 'string' is not assignable to type 'Project'.` at `src/app/page.tsx` line 14. I passed `project.title` (a string) instead of the `project` object.
+- **Root cause:** `ProjectCardProps` says the `project` prop must be a `Project` object. `project.title` is a `string`, so the types don't match.
+- **Fix:** Passed the full `project` object again.
+- **Lesson / next time:** Props types are a contract between components. If I change the `Project` type later, TypeScript checks every component that uses it, so I find every place to update.
