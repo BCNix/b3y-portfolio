@@ -29,6 +29,5 @@
 - **Symptom:** `npm run build` failed with an error.
 - **Investigation:** The console produced error: `Error: Page "/projects/[slug]" is missing "generateStaticParams()" so it cannot be used with "output: export" config.`
 - **Root cause:** With `output: export` enables static exports (Next.js pre-renders every route into static HTML, CSS, and JavaScript files inside an out/ directory), there's no server to render pages when someone visits. Next.js must know every slug at build time to write one HTML file per slug. Without `generateStaticParams`, it can't know which pages to create, so it refuses to build.
-
 - **Fix:** Restored `generateStaticParams`. It returns an array of { slug } objects, one per project. `npm run build` then passed and created `out/projects/portfolio-on-cloudflare/index.html`.
 - **Lesson / next time:** Static export plus a dynamic route means I must list every param at build time. A new project only goes live after a rebuild.

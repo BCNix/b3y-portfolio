@@ -128,3 +128,7 @@ export const projects: Project[] = [
     status: "in-progress",
   },
 ];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}

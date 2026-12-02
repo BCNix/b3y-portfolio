@@ -1,12 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/data/site";
+import { getProject, projects } from "@/data/site";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-//Build-time: list every slug, so Next.js writes one HTML file per project
+// output: "export" (see next.config.ts) = no server at request time.
+// So everything here runs at BUILD time:
+//   generateStaticParams → once: lists which pages to create
+//   generateMetadata     → once per slug: <title> and <meta>
+//   ProjectPage          → once per slug: the HTML body
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
@@ -14,9 +20,19 @@ export function generateStaticParams() {
 // Only the slugs above exist. Anything else is a 404.
 export const dynamicParams = false;
 
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+
+  return { title: project.title, description: project.summary };
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = getProject(slug);
 
   if (!project) notFound();
 
