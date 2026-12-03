@@ -12,7 +12,6 @@ type ProjectPageProps = {
 //   generateStaticParams → once: lists which pages to create
 //   generateMetadata     → once per slug: <title> and <meta>
 //   ProjectPage          → once per slug: the HTML body
-
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
