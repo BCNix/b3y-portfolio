@@ -33,6 +33,17 @@ export type Project = {
   status: "in-progress" | "done";
 };
 
+export type Certification = {
+  name: string;
+  issuer: string;
+  issued: string;
+  expires?: string;
+  badgeImage: string;
+  verifyUrl: string;
+  status: "earned" | "planned";
+  target?: string; // "2027", only for planned certifications
+};
+
 // --- Data: my real content ---
 export const profile: Profile = {
   name: "Biely Navarette",
@@ -126,6 +137,19 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/BCNix/b3y-portfolio",
     featured: true,
     status: "in-progress",
+  },
+];
+
+export const certification: Certification[] = [
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    issued: "2026-10",
+    expires: "2029-10",
+    badgeImage: "/badges/aws-certified-cloud-practitioner.webp",
+    verifyUrl:
+      "https://www.credly.com/badges/32ae9f5f-4e85-4819-931a-1b442aef90e7/public_url",
+    status: "earned",
   },
 ];
 
