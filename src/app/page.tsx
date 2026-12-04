@@ -1,5 +1,10 @@
-import { profile, projects, skills } from "@/data/site";
+import Image from "next/image";
+import { certifications, profile, projects, skills } from "@/data/site";
+import { formatMonth } from "@/lib/format";
 import ProjectCard from "@/components/ProjectCard";
+
+const earned = certifications.filter((cert) => cert.status === "earned");
+const planned = certifications.filter((cert) => cert.status === "planned");
 
 export default function HomePage() {
   return (
@@ -38,6 +43,39 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+        ))}
+
+        <h3>Certifications</h3>
+        <ul>
+          {earned.map((cert) => (
+            <li key={cert.name}>
+              <Image
+                src={cert.badgeImage}
+                alt={`${cert.name} badge`}
+                width={96}
+                height={96}
+              />
+              <p>{cert.name}</p>
+              <p>
+                Issued {formatMonth(cert.issued)}
+                {cert.expires && <> · Expires {formatMonth(cert.expires)}</>}
+              </p>
+              <a
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Verify on Credly
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {planned.map((cert) => (
+          <p key={cert.name}>
+            Next: {cert.name}, {cert.target}
+          </p>
         ))}
       </section>
 
