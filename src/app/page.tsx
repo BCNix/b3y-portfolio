@@ -2,19 +2,15 @@ import Image from "next/image";
 import { certifications, profile, projects, skills } from "@/data/site";
 import { formatMonth } from "@/lib/format";
 import ProjectCard from "@/components/ProjectCard";
+import Hero from "@/components/Hero";
 
 const earned = certifications.filter((cert) => cert.status === "earned");
 const planned = certifications.filter((cert) => cert.status === "planned");
 
 export default function HomePage() {
   return (
-    <main>
-      <section aria-labelledby="intro-title">
-        <h1 id="intro-title">{profile.name}</h1>
-        <p>{profile.role}</p>
-        <p>{profile.tagline}</p>
-        <p>{profile.location}</p>
-      </section>
+    <main className="overflow-x-clip">
+      <Hero />
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>

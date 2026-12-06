@@ -53,6 +53,13 @@ export type PlannedCertification = CertificationBase & {
 
 export type Certification = EarnedCertification | PlannedCertification;
 
+export type Hero = {
+  eyebrow: string;
+  headline: string;
+  headlineAccent: string;
+  lead: string;
+};
+
 // --- Data: my real content ---
 export const profile: Profile = {
   name: "Biely Navarette",
@@ -167,6 +174,13 @@ export const certifications: Certification[] = [
     target: "2027",
   },
 ];
+
+export const hero: Hero = {
+  eyebrow: "Open to full-stack roles · Remote or hybrid",
+  headline: "I spent twelve years fixing things.",
+  headlineAccent: "Now I build them.",
+  lead: "Full-stack developer working on AWS and Cloudflare.",
+};
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
