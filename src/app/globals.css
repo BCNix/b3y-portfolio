@@ -31,6 +31,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);
+  --color-sheet: #f3efe6;
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-plex-mono);
 }
