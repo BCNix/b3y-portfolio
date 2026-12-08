@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { hero } from "@/data/site";
+import { certifications, hero } from "@/data/site";
+import { formatMonth } from "@/lib/format";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+
+const latest = certifications.find((cert) => cert.status === "earned");
+const next = certifications.find((cert) => cert.status === "planned");
 
 export default function Hero() {
   return (
@@ -62,6 +66,24 @@ export default function Hero() {
             preload
             className="relative h-full w-full"
           />
+
+          {latest && (
+            <div className="absolute bottom-6 left-1/2 w-[17.5rem] -translate-x-1/2 border border-line bg-paper px-3.5 py-3 text-[0.8125rem] shadow-[4px_4px_0_var(--color-line)] lg:bottom-[10%] lg:left-0">
+              <span
+                aria-hidden="true"
+                className="absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 -rotate-3 bg-accent/35"
+              />
+              <p className="font-mono text-xs tracking-[0.05em] text-muted uppercase">
+                Certified · {formatMonth(latest.issued)}
+              </p>
+              <p className="mt-1 font-medium">{latest.name}</p>
+              {next && (
+                <p className="mt-0.5 text-xs text-muted">
+                  Next: {next.name}, {next.target}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>
