@@ -31,3 +31,11 @@
 - **Root cause:** With `output: export` enables static exports (Next.js pre-renders every route into static HTML, CSS, and JavaScript files inside an out/ directory), there's no server to render pages when someone visits. Next.js must know every slug at build time to write one HTML file per slug. Without `generateStaticParams`, it can't know which pages to create, so it refuses to build.
 - **Fix:** Restored `generateStaticParams`. It returns an array of { slug } objects, one per project. `npm run build` then passed and created `out/projects/portfolio-on-cloudflare/index.html`.
 - **Lesson / next time:** Static export plus a dynamic route means I must list every param at build time. A new project only goes live after a rebuild.
+
+## 2026-12-08: The decorative wash image was the LCP element, and it was lazy-loaded.
+
+- **Symptom:** In dev, the browser console warned: `Image with src "/wash-green.webp" was detected as the Largest Contentful Paint (LCP). Please add the loading="eager" property if this image is above the fold.`
+- **Investigation:** I expected the portrait to be the LCP element, because it's the main image and it already had `preload`. I compared the two images' size on screen. The portrait is w x 1.79w (about 1.79 w²). The wash is 136% of the portrait's width and square, so it's 1.36w x 1.36w (about 1.85 w²). The wash covers slightly more area.
+- **Root cause:** Chrome picks the LCP element by the largest painted area, not by importance, so the decorative wash won. `next/image` sets `loading=lazy` by default, so the browser waited until layout confirmed the wash was on screen before starting to download it. The element my LCP score depends on started loading late.
+- **Fix:** Added `loading="eager"` to the wash `<Image>`, so it downloads as soon as the HTML reaches it. I kept `preload` only on the portrait: the Next.js docs say not to preload when different images could be the LCP at different screen sizes. After a reload, the warning was gone.
+- **Lesson / next time:** "Above the fold" images should never be lazy. LCP is measured by size on screen, so a large decorative image can be the LCP element. Check which element Lighthouse picks as LCP, don't assume. Use `preload` for one critical image and `loading=eager` for other images on the first screen.
