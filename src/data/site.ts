@@ -19,19 +19,55 @@ export type SkillGroup = {
   items: string[];
 };
 
-export type Project = {
+export type Pigment =
+  | "lamp-black" // eg: Next.js
+  | "prussian" // eg: TypeScript
+  | "cerulean"
+  | "cadmium"
+  | "dioxazine"
+  | "paynes-grey"
+  | "sap";
+
+export type StackItem = {
+  name: string;
+  pigment: Pigment;
+};
+
+export type ProjectFigure =
+  | { kind: "diagram"; caption: string }
+  | { kind: "screenshot"; src: string; alt: string; caption: string };
+
+export type Result = {
+  value: string; // "100", "$0", "38s"
+  label: string; // "Lighthouse performance"
+};
+
+export type ProjectBase = {
   slug: string; // used in the URL: /projects/<slug>/
   title: string;
   summary: string;
-  stack: string[];
+  stack: StackItem[];
+};
+
+export type BuiltProject = ProjectBase & {
+  status: "in-progress" | "shipped" | "archived";
+  role: string; // "Solo"
+  started: string; // "2026-11"
+  cost?: string;
+  figure: ProjectFigure;
   problem: string;
   solution: string;
   outcome: string;
+  results?: Result[]; // only real, measured numbers
   repoUrl?: string;
   liveUrl?: string;
-  featured: boolean;
-  status: "in-progress" | "done";
 };
+
+export type PlannedProject = ProjectBase & {
+  status: "planned";
+};
+
+export type Project = BuiltProject | PlannedProject;
 
 type CertificationBase = {
   name: string;
@@ -137,13 +173,18 @@ export const projects: Project[] = [
     title: "Portfolio on Cloudflare",
     summary: "A $0/month static site with CI/CD and infrastructure as code.",
     stack: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Cloudflare Workers",
-      "Terraform",
-      "GitHub Actions",
+      { name: "Next.js", pigment: "lamp-black" },
+      { name: "TypeScript", pigment: "prussian" },
+      { name: "Tailwind CSS", pigment: "cerulean" },
+      { name: "Cloudflare Workers", pigment: "cadmium" },
+      { name: "Terraform", pigment: "dioxazine" },
+      { name: "GitHub Actions", pigment: "paynes-grey" },
     ],
+    status: "in-progress",
+    role: "Solo",
+    started: "2026-11",
+    cost: "$0/month",
+    figure: { kind: "diagram", caption: "How biely.dev serves a request" },
     problem:
       "I wanted an always-on portfolio that costs $0 to run, and a real project to learn production practices: hosting, CI/CD, infrastructure as code, and security.",
     solution:
@@ -151,8 +192,6 @@ export const projects: Project[] = [
     outcome:
       "In progress. Results (Lighthouse scores, deploy time, monthly cost) will be added when it's finished.",
     repoUrl: "https://github.com/BCNix/b3y-portfolio",
-    featured: true,
-    status: "in-progress",
   },
 ];
 
@@ -182,6 +221,14 @@ export const hero: Hero = {
   lead: "Full-stack developer working on AWS and Cloudflare.",
 };
 
-export function getProject(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
+// Sample of type predicate written as a reusable named function
+// When `isBuilt()` return true, TypeScript treats `project` as a `BuiltProject`
+export function isBuilt(project: Project): project is BuiltProject {
+  return project.status !== "planned";
+}
+
+export const builtProjects = projects.filter(isBuilt);
+
+export function getProject(slug: string): BuiltProject | undefined {
+  return builtProjects.find((project) => project.slug === slug);
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/data/site";
+import { builtProjects, getProject } from "@/data/site";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -13,7 +13,7 @@ type ProjectPageProps = {
 //   generateMetadata     → once per slug: <title> and <meta>
 //   ProjectPage          → once per slug: the HTML body
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return builtProjects.map((project) => ({ slug: project.slug }));
 }
 
 // Only the slugs above exist. Anything else is a 404.
@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <h2>Stack</h2>
       <ul>
         {project.stack.map((tool) => (
-          <li key={tool}>{tool}</li>
+          <li key={tool.name}>{tool.name}</li>
         ))}
       </ul>
 
