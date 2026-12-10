@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { builtProjects, getProject } from "@/data/site";
 import PaintedTags from "@/components/PaintedTags";
+import PaintedWord from "@/components/PaintedWord";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -36,13 +37,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) notFound();
 
+  const words = project.title.split(" ");
+  const lastWord = words.pop();
+
   return (
     <main>
       <p>
         <Link href="/">← Back to home</Link>
       </p>
 
-      <h1>{project.title}</h1>
+      <h1>
+        {words.join(" ")} <PaintedWord>{lastWord}</PaintedWord>
+      </h1>
       <p>{project.summary}</p>
       {project.status === "in-progress" && <p>In progress</p>}
 

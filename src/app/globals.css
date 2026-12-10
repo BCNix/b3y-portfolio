@@ -67,9 +67,8 @@ body {
   font-family: var(--font-serif);
 }
 
-/* Watercolor pigments for tech tags.
-   Keep in sync with the Pigment type in src/data/site.ts. */
 @layer components {
+  /* Watercolor pigments for tech tags */
   [data-pigment="lamp-black"] {
     --pig: light-dark(#2d2b28, #b9b4aa);
   }
@@ -111,6 +110,24 @@ body {
 
   .painted-tag:hover::before {
     scale: 1.06 1.12;
+  }
+
+  /* Brush stroke behind one word in a heading */
+  .painted-word {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+
+  .painted-word::before {
+    content: "";
+    position: absolute;
+    inset: 0.34em -0.14em 0.04em -0.18em;
+    z-index: -1;
+    border-radius: 0.12em 0.3em 0.2em 0.4em;
+    background: light-dark(rgb(44 106 56 / 0.3), rgb(108 196 154 / 0.45));
+    filter: url(#wc-stroke);
+    rotate: -1.2deg;
   }
 
   @media (prefers-reduced-motion: reduce) {

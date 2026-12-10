@@ -3,6 +3,7 @@ import { certifications, profile, projects, skills } from "@/data/site";
 import { formatMonth } from "@/lib/format";
 import ProjectCard from "@/components/ProjectCard";
 import Hero from "@/components/Hero";
+import PaintedWord from "@/components/PaintedWord";
 
 const earned = certifications.filter((cert) => cert.status === "earned");
 const planned = certifications.filter((cert) => cert.status === "planned");
@@ -13,7 +14,9 @@ export default function HomePage() {
       <Hero />
 
       <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
+        <h2 id="projects-title">
+          Things I&apos;ve <PaintedWord>built</PaintedWord>, end to end.
+        </h2>
         <ul>
           {projects.map((project) => (
             <li key={project.slug}>

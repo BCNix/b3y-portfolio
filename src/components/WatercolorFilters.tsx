@@ -25,6 +25,30 @@ export default function WatercolorFilters() {
             yChannelSelector="G"
           />
         </filter>
+
+        <filter
+          id="wc-stroke"
+          x="-10%"
+          y="-60%"
+          width="120%"
+          height="220%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.015 0.11"
+            numOctaves={3}
+            seed={3}
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale={14}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
       </defs>
     </svg>
   );
