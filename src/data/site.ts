@@ -53,7 +53,7 @@ export type BuiltProject = ProjectBase & {
   status: "in-progress" | "shipped" | "archived";
   role: string; // "Solo"
   started: string; // "2026-11"
-  cost?: string;
+  cost?: string; // "$0/month"
   figure: ProjectFigure;
   problem: string;
   solution: string;
@@ -222,7 +222,7 @@ export const hero: Hero = {
 };
 
 // Sample of type predicate written as a reusable named function
-// When `isBuilt()` return true, TypeScript treats `project` as a `BuiltProject`
+// When `isBuilt()` returns true, TypeScript treats `project` as a `BuiltProject`
 export function isBuilt(project: Project): project is BuiltProject {
   return project.status !== "planned";
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { builtProjects, getProject } from "@/data/site";
+import PaintedTags from "@/components/PaintedTags";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -45,12 +46,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <p>{project.summary}</p>
       {project.status === "in-progress" && <p>In progress</p>}
 
-      <h2>Stack</h2>
-      <ul>
-        {project.stack.map((tool) => (
-          <li key={tool.name}>{tool.name}</li>
-        ))}
-      </ul>
+      <PaintedTags stack={project.stack} className="mt-6" />
 
       <h2>Problem</h2>
       <p>{project.problem}</p>

@@ -31,12 +31,12 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);
-  --color-sheet: #f3efe6;
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-plex-mono);
 }
 
 @theme {
+  --color-sheet: #f3efe6;
   --animate-rise: rise 0.6s ease-out both;
   --animate-lift: lift 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade: fade 0.6s ease-out both;
@@ -65,4 +65,57 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif);
+}
+
+/* Watercolor pigments for tech tags.
+   Keep in sync with the Pigment type in src/data/site.ts. */
+@layer components {
+  [data-pigment="lamp-black"] {
+    --pig: light-dark(#2d2b28, #b9b4aa);
+  }
+  [data-pigment="prussian"] {
+    --pig: light-dark(#1f4470, #7fa6d6);
+  }
+  [data-pigment="cerulean"] {
+    --pig: light-dark(#3a93bd, #6cc0e4);
+  }
+  [data-pigment="cadmium"] {
+    --pig: light-dark(#e07a2e, #f0a060);
+  }
+  [data-pigment="dioxazine"] {
+    --pig: light-dark(#5e4596, #a58ee0);
+  }
+  [data-pigment="paynes-grey"] {
+    --pig: light-dark(#4b5763, #9aa7b4);
+  }
+  [data-pigment="sap"] {
+    --pig: light-dark(#2f7d55, #6cc49a);
+  }
+
+  .painted-tag {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* The paint dab */
+  .painted-tag::before {
+    content: "";
+    position: absolute;
+    inset: 0 1px;
+    z-index: -1;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--pig) 34%, transparent);
+    filter: url(#wc-edge);
+    transition: scale 0.35s;
+  }
+
+  .painted-tag:hover::before {
+    scale: 1.06 1.12;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .painted-tag::before {
+      transition: none;
+    }
+  }
 }

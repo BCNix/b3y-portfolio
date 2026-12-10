@@ -4,6 +4,7 @@ import "./globals.css";
 import { profile } from "@/data/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WatercolorFilters from "@/components/WatercolorFilters";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${newsreader.variable} ${plexMono.variable} h-full scroll-pt-30 antialiased sm:scroll-pt-22`}
     >
       <body className="min-h-full flex flex-col">
+        <WatercolorFilters />
         <Header />
         {children}
         <Footer />
