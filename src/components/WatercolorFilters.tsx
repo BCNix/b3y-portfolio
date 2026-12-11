@@ -49,6 +49,29 @@ export default function WatercolorFilters() {
             yChannelSelector="G"
           />
         </filter>
+
+        <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.9"
+            numOctaves={1}
+            seed={1}
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale={2.2}
+            result="moved"
+          />
+          <feColorMatrix
+            in="noise"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0 -1 0 0 0 1.3"
+            result="grain"
+          />
+          <feComposite in="moved" in2="grain" operator="in" />
+        </filter>
       </defs>
     </svg>
   );

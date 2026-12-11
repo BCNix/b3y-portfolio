@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { builtProjects, getProject } from "@/data/site";
 import PaintedTags from "@/components/PaintedTags";
 import PaintedWord from "@/components/PaintedWord";
+import PinnedSheet from "@/components/PinnedSheet";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -53,6 +54,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {project.status === "in-progress" && <p>In progress</p>}
 
       <PaintedTags stack={project.stack} className="mt-6" />
+      <PinnedSheet
+        number={1}
+        caption={project.figure.caption}
+        className="mt-10 max-w-2xl"
+      >
+        <div className="grid aspect-video place-items-center border border-dashed border-[#c9c1ad] text-sm text-[#5c574c]">
+          Diagram goes here (step 5)
+        </div>
+      </PinnedSheet>
 
       <h2>Problem</h2>
       <p>{project.problem}</p>

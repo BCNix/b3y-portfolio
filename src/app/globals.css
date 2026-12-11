@@ -130,8 +130,114 @@ body {
     rotate: -1.2deg;
   }
 
+  /* Pinned sheet: paper taped over pencil drafting guides */
+  .pinned {
+    --pen: light-dark(rgb(92 87 76 / 0.45), rgb(163 157 144 / 0.45));
+    position: relative;
+    padding: 56px 48px;
+  }
+
+  .drafting-guides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .drafting-guides path {
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 2 4;
+    filter: url(#pencil);
+  }
+
+  .drafting-guides path.tick {
+    stroke-dasharray: none;
+  }
+
+  .drafting-guides circle {
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .drafting-guides text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--pen);
+    text-anchor: middle;
+  }
+
+  .pinned:hover .drafting-guides path:not(.tick) {
+    stroke-dasharray: 2 2;
+  }
+
+  .pinned-paper {
+    position: relative;
+    margin: 0;
+    padding: 30px 26px;
+    background: #f3efe6;
+    color: #1d1b16;
+    border: 1px solid #d9d2c2;
+    box-shadow: 5px 5px 0 var(--line);
+    rotate: -1.2deg;
+    transition: translate 0.25s;
+  }
+
+  .pinned[data-flip] .pinned-paper {
+    rotate: 1.4deg;
+  }
+
+  .pinned:hover .pinned-paper {
+    translate: 0 -3px;
+  }
+
+  .pinned-tape {
+    position: absolute;
+    top: -9px;
+    left: 18%;
+    width: 56px;
+    height: 16px;
+    background: var(--accent);
+    opacity: 0.35;
+    rotate: -6deg;
+  }
+
+  .pinned-tape-bottom {
+    top: auto;
+    bottom: -9px;
+    left: auto;
+    right: 12%;
+    rotate: 4deg;
+  }
+
+  .pinned-paper figcaption {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5c574c;
+  }
+
+  @media (max-width: 40rem) {
+    .pinned {
+      padding: 40px 22px;
+    }
+    .pinned-paper {
+      padding: 20px 14px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
+      transition: none;
+    }
+    .pinned-paper {
       transition: none;
     }
   }
