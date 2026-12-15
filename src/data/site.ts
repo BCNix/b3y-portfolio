@@ -184,7 +184,7 @@ export const projects: Project[] = [
     role: "Solo",
     started: "2026-11",
     cost: "$0/month",
-    figure: { kind: "diagram", caption: "How biely.dev serves a request" },
+    figure: { kind: "diagram", caption: "How biely.dev is built and served" },
     problem:
       "I wanted an always-on portfolio that costs $0 to run, and a real project to learn production practices: hosting, CI/CD, infrastructure as code, and security.",
     solution:

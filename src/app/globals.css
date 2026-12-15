@@ -233,11 +233,84 @@ body {
     }
   }
 
+  /* Architecture diagram: ink on the cream sheet, so colors are fixed */
+  .arch {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .arch rect {
+    fill: #f3efe6;
+    stroke: #1d1b16;
+    stroke-width: 1;
+  }
+  .arch rect.hl {
+    stroke: #1e6b47;
+    stroke-width: 1.8;
+  }
+  .arch text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: #1d1b16;
+  }
+  .arch text.s {
+    font-size: 10px;
+    fill: #5c574c;
+  }
+  .arch text.a {
+    fill: #1e6b47;
+  }
+  .arch path {
+    fill: none;
+    stroke: #5c574c;
+    stroke-width: 1.2;
+  }
+  .arch path.a {
+    stroke: #1e6b47;
+  }
+  .arch .arch-head {
+    fill: #5c574c;
+    stroke: none;
+  }
+  .arch .arch-head.a {
+    fill: #1e6b47;
+  }
+  .arch-divider {
+    stroke: #d9d2c2;
+  }
+  .arch .pz {
+    fill: #5c574c;
+  }
+  .arch .pz.a {
+    fill: #1e6b47;
+  }
+
+  /* Dim the path that isn't selected */
+  .arch g {
+    transition: opacity 0.4s;
+  }
+  .arch[data-path="request"] .arch-deploy,
+  .arch[data-path="deploy"] .arch-request {
+    opacity: 0.22;
+  }
+  .arch[data-path="request"] .arch-deploy .arch-pulses,
+  .arch[data-path="deploy"] .arch-request .arch-pulses {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
     }
+
     .pinned-paper {
+      transition: none;
+    }
+
+    .arch-pulses {
+      display: none;
+    }
+    .arch g {
       transition: none;
     }
   }
