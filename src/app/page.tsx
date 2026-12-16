@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { certifications, profile, projects, skills } from "@/data/site";
+import { certifications, profile, skills } from "@/data/site";
 import { formatMonth } from "@/lib/format";
-import ProjectCard from "@/components/ProjectCard";
 import Hero from "@/components/Hero";
-import PaintedWord from "@/components/PaintedWord";
+import ProjectsSection from "@/components/ProjectsSection";
 
 const earned = certifications.filter((cert) => cert.status === "earned");
 const planned = certifications.filter((cert) => cert.status === "planned");
@@ -12,19 +11,7 @@ export default function HomePage() {
   return (
     <main className="overflow-x-clip">
       <Hero />
-
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">
-          Things I&apos;ve <PaintedWord>built</PaintedWord>, end to end.
-        </h2>
-        <ul>
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectsSection />
 
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
