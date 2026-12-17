@@ -6,6 +6,8 @@ import PaintedTags from "@/components/PaintedTags";
 import PaintedWord from "@/components/PaintedWord";
 import PinnedSheet from "@/components/PinnedSheet";
 import PortfolioArchitecture from "@/components/PortfolioArchitecture";
+import ProjectStatus from "@/components/ProjectStatus";
+import SpecSheet from "@/components/SpecSheet";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +35,29 @@ export async function generateMetadata({
   return { title: project.title, description: project.summary };
 }
 
+const monoLabel = "font-mono text-xs tracking-wider text-muted uppercase";
+
+function StoryRow({
+  number,
+  label,
+  children,
+}: {
+  number: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid gap-2.5 border-t border-line py-9 md:grid-cols-[13.75rem_minmax(0,1fr)] md:gap-6">
+      <h2 className={monoLabel}>
+        <span className="text-accent">{number}</span> · {label}
+      </h2>
+      <div className="text-lg leading-[1.55] md:text-[1.375rem]">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -42,41 +67,100 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const words = project.title.split(" ");
   const lastWord = words.pop();
 
+  // Position in the array → "Project 01" and the next project's link
+  const index = builtProjects.indexOf(project);
+  const number = String(index + 1).padStart(2, "0");
+  const next = builtProjects[index + 1];
+
   return (
-    <main>
-      <p>
-        <Link href="/">← Back to home</Link>
+    <main className="mx-auto max-w-6xl px-4 sm:px-8">
+      <p className="flex items-center justify-between pt-10">
+        <Link href="/#projects" className="text-muted hover:text-ink">
+          ← All projects
+        </Link>
+        <span className={monoLabel}>Project {number}</span>
       </p>
 
-      <h1>
-        {words.join(" ")} <PaintedWord>{lastWord}</PaintedWord>
-      </h1>
-      <p>{project.summary}</p>
-      {project.status === "in-progress" && <p>In progress</p>}
+      <div className="grid items-end gap-10 pt-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:gap-16 lg:pb-18">
+        <div>
+          <ProjectStatus status={project.status} />
+          <h1 className="mt-4 mb-4.5 text-[2.875rem] leading-[1.02] tracking-[-0.035em] md:text-[4.75rem]">
+            {words.join(" ")} <PaintedWord>{lastWord}</PaintedWord>
+          </h1>
+          <p className="max-w-140 text-[1.3125rem] leading-normal text-muted">
+            {project.summary}
+          </p>
+          <PaintedTags stack={project.stack} className="mt-7" />
+        </div>
 
-      <PaintedTags stack={project.stack} className="mt-6" />
+        <SpecSheet project={project} />
+      </div>
+
+      {/* Step 8 turns this into the big sheet with the Visit/Deploy toggle */}
       <PinnedSheet
         number={1}
         caption={project.figure.caption}
-        className="mt-10 max-w-5xl"
+        className="max-w-5xl"
       >
         {project.figure.kind === "diagram" && <PortfolioArchitecture />}
       </PinnedSheet>
 
-      <h2>Problem</h2>
-      <p>{project.problem}</p>
+      <section aria-label="Case study" className="mt-24">
+        <StoryRow number="01" label="Problem">
+          <p className="max-w-[62ch]">{project.problem}</p>
+        </StoryRow>
+        <StoryRow number="02" label="Solution">
+          <p className="max-w-[62ch]">{project.solution}</p>
+        </StoryRow>
+        <StoryRow number="03" label="Outcome">
+          <p
+            className={`max-w-[62ch] ${project.status === "in-progress" ? "text-muted" : ""}`}
+          >
+            {project.outcome}
+          </p>
+          {project.results && (
+            <ul aria-label="Results" className="mt-5 flex flex-wrap gap-3">
+              {project.results.map((result) => (
+                <li
+                  key={result.label}
+                  className="min-w-37.5 border border-dashed border-muted px-4.5 py-3"
+                >
+                  <span className={`block ${monoLabel}`}>{result.label}</span>
+                  <span className="mt-1 block text-[1.75rem] text-muted">
+                    {result.value ?? (
+                      <>
+                        <span aria-hidden="true">—</span>
+                        <span className="sr-only">Not measured yet</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </StoryRow>
+      </section>
 
-      <h2>Solution</h2>
-      <p>{project.solution}</p>
-
-      <h2>Outcome</h2>
-      <p>{project.outcome}</p>
-
-      {project.repoUrl && (
-        <p>
-          <a href={project.repoUrl}>View the code on GitHub</a>
-        </p>
-      )}
+      <nav
+        aria-label="More projects"
+        className="mt-28 mb-24 grid border-t border-line sm:grid-cols-2"
+      >
+        <Link
+          href="/#projects"
+          className="flex flex-col gap-1.5 py-7 text-2xl hover:text-accent"
+        >
+          <span className={monoLabel}>Back</span>← All projects
+        </Link>
+        {next && (
+          <Link
+            href={`/projects/${next.slug}/`}
+            className="flex flex-col gap-1.5 border-t border-line py-7 text-2xl hover:text-accent sm:items-end sm:border-t-0 sm:border-l sm:text-right"
+          >
+            <span className={monoLabel}>Next project</span>
+            {next.title} →
+          </Link>
+        )}
+      </nav>
     </main>
   );
 }

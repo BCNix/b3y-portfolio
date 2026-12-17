@@ -5,23 +5,12 @@ import PinnedSheet from "@/components/PinnedSheet";
 import PaintedTags from "@/components/PaintedTags";
 import PortfolioArchitectureSmall from "@/components/PortfolioArchitectureSmall";
 import { zigzagGrid } from "@/lib/zigzag";
+import ProjectStatus from "@/components/ProjectStatus";
 
 type ProjectCardProps = {
   project: BuiltProject;
   figureNumber: number;
   flip?: boolean;
-};
-
-const statusLabel: Record<BuiltProject["status"], string> = {
-  "in-progress": "In progress",
-  shipped: "Shipped",
-  archived: "Archived",
-};
-
-const statusDot: Record<BuiltProject["status"], string> = {
-  "in-progress": "bg-accent",
-  shipped: "bg-muted",
-  archived: "border border-muted",
 };
 
 const subLink =
@@ -60,14 +49,7 @@ export default function ProjectCard({
       </PinnedSheet>
 
       <div>
-        <p className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-muted uppercase">
-          <span
-            aria-hidden="true"
-            className={`size-1.75 rounded-full ${statusDot[project.status]}`}
-          />
-          {statusLabel[project.status]}
-        </p>
-
+        <ProjectStatus status={project.status} />
         <h3 className="mt-3.5 mb-2.5 text-3xl leading-[1.1] tracking-[-0.02em] md:text-[2.375rem]">
           <Link
             href={`/projects/${project.slug}/`}

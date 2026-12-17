@@ -38,7 +38,7 @@ export type ProjectFigure =
   | { kind: "screenshot"; src: string; alt: string; caption: string };
 
 export type Result = {
-  value: string; // "100", "$0", "38s"
+  value?: string; // "100", "$0", "38s"
   label: string; // "Lighthouse performance"
 };
 
@@ -192,6 +192,11 @@ export const projects: Project[] = [
       "A Next.js site exported as static files and served from Cloudflare's edge with Workers static assets. Content lives in one typed TypeScript file, so adding a project is one small change.",
     outcome:
       "In progress. Results (Lighthouse scores, deploy time, monthly cost) will be added when it's finished.",
+    results: [
+      { label: "Lighthouse" },
+      { label: "Deploy time" },
+      { label: "Monthly cost" },
+    ],
   },
   {
     slug: "expense-tracker",

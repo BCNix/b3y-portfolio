@@ -342,6 +342,15 @@ body {
     stroke-dasharray: 2 2;
   }
 
+  .spec-sheet {
+    position: relative;
+    padding: 24px 24px 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 5px 5px 0 var(--line);
+    rotate: 0.8deg;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
