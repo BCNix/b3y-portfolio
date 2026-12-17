@@ -1,9 +1,13 @@
-import { builtProjects } from "@/data/site";
+import { builtProjects, projects } from "@/data/site";
 import PaintedWord from "@/components/PaintedWord";
 import ProjectCard from "@/components/ProjectCard";
+import UpNextCard from "@/components/UpNextCard";
 
 // The first two built projects get the large cards
 const largeProjects = builtProjects.slice(0, 2);
+
+// The first planned project in the array is shown as "Up next"
+const upNext = projects.find((project) => project.status === "planned");
 
 export default function ProjectsSection() {
   return (
@@ -32,6 +36,15 @@ export default function ProjectsSection() {
             />
           </li>
         ))}
+        {upNext && (
+          <li>
+            <UpNextCard
+              project={upNext}
+              figureNumber={largeProjects.length + 1}
+              flip={largeProjects.length % 2 === 1}
+            />
+          </li>
+        )}
       </ul>
     </section>
   );

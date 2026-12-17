@@ -224,6 +224,31 @@ body {
     color: #5c574c;
   }
 
+  .pinned[data-blank] .pinned-paper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250px;
+    background: transparent;
+    border: 1.5px dashed var(--pen);
+    box-shadow: none;
+    rotate: -0.6deg;
+  }
+  .pinned[data-blank] .pinned-paper figcaption {
+    color: var(--muted);
+  }
+  .pinned[data-blank]:hover .pinned-paper {
+    translate: none;
+  }
+  .blank-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -60%;
+    font-size: 4rem;
+    color: var(--pen);
+  }
+
   @media (max-width: 40rem) {
     .pinned {
       padding: 40px 22px;

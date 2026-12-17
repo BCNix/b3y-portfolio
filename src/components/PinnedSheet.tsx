@@ -2,11 +2,12 @@ type PinnedSheetProps = {
   number: number;
   caption: string;
   flip?: boolean;
+  blank?: boolean;
   className?: string;
   children: React.ReactNode;
 };
 
-function DraftingGuides() {
+function DraftingGuides({ height }: { height: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -21,7 +22,7 @@ function DraftingGuides() {
       </text>
       <path className="tick" d="M560 96h12M560 352h12M566 96V352" />
       <text x="580" y="228" transform="rotate(90 580 228)">
-        340
+        {height}
       </text>
       <circle cx="70" cy="96" r="9" />
       <circle cx="532" cy="352" r="9" />
@@ -33,15 +34,27 @@ export default function PinnedSheet({
   number,
   caption,
   flip = false,
+  blank = false,
   className = "",
   children,
 }: PinnedSheetProps) {
   return (
-    <div className={`pinned ${className}`} data-flip={flip || undefined}>
-      <DraftingGuides />
+    <div
+      className={`pinned ${className}`}
+      data-flip={flip || undefined}
+      data-blank={blank || undefined}
+    >
+      <DraftingGuides height={blank ? "?" : "340"} />
       <figure className="pinned-paper">
-        <span aria-hidden="true" className="pinned-tape" />
-        <span aria-hidden="true" className="pinned-tape pinned-tape-bottom" />
+        {!blank && (
+          <>
+            <span aria-hidden="true" className="pinned-tape" />
+            <span
+              aria-hidden="true"
+              className="pinned-tape pinned-tape-bottom"
+            />
+          </>
+        )}
         {children}
         <figcaption>
           Fig. {number} · {caption}

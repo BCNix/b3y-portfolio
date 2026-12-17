@@ -4,6 +4,7 @@ import type { BuiltProject, ProjectFigure } from "@/data/site";
 import PinnedSheet from "@/components/PinnedSheet";
 import PaintedTags from "@/components/PaintedTags";
 import PortfolioArchitectureSmall from "@/components/PortfolioArchitectureSmall";
+import { zigzagGrid } from "@/lib/zigzag";
 
 type ProjectCardProps = {
   project: BuiltProject;
@@ -48,9 +49,7 @@ export default function ProjectCard({
   flip = false,
 }: ProjectCardProps) {
   return (
-    <article
-      className={`project-card group relative grid items-center gap-8 lg:gap-16 ${flip ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"}`}
-    >
+    <article className={`project-card group relative ${zigzagGrid(flip)}`}>
       <PinnedSheet
         number={figureNumber}
         caption={project.figure.caption}

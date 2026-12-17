@@ -43,10 +43,11 @@ export type Result = {
 };
 
 export type ProjectBase = {
-  slug: string; // used in the URL: /projects/<slug>/
+  slug: string;
   title: string;
   summary: string;
   stack: StackItem[];
+  repoUrl?: string;
 };
 
 export type BuiltProject = ProjectBase & {
@@ -58,8 +59,7 @@ export type BuiltProject = ProjectBase & {
   problem: string;
   solution: string;
   outcome: string;
-  results?: Result[]; // only real, measured numbers
-  repoUrl?: string;
+  results?: Result[];
   liveUrl?: string;
 };
 
@@ -180,6 +180,7 @@ export const projects: Project[] = [
       { name: "Terraform", pigment: "dioxazine" },
       { name: "GitHub Actions", pigment: "paynes-grey" },
     ],
+    repoUrl: "https://github.com/BCNix/b3y-portfolio",
     status: "in-progress",
     role: "Solo",
     started: "2026-11",
@@ -191,7 +192,15 @@ export const projects: Project[] = [
       "A Next.js site exported as static files and served from Cloudflare's edge with Workers static assets. Content lives in one typed TypeScript file, so adding a project is one small change.",
     outcome:
       "In progress. Results (Lighthouse scores, deploy time, monthly cost) will be added when it's finished.",
-    repoUrl: "https://github.com/BCNix/b3y-portfolio",
+  },
+  {
+    slug: "expense-tracker",
+    title: "Expense & Subscription Tracker",
+    summary:
+      "A full-stack expense tracker: typed Node.js API, PostgreSQL and a React dashboard, deployed to AWS. Sketching the architecture now.",
+    stack: [],
+    status: "planned",
+    repoUrl: "https://github.com/BCNix",
   },
 ];
 
