@@ -90,6 +90,12 @@ body {
   [data-pigment="sap"] {
     --pig: light-dark(#2f7d55, #6cc49a);
   }
+  [data-pigment="yellow-ochre"] {
+    --pig: light-dark(#c99a3c, #e0b860);
+  }
+  [data-pigment="burnt-sienna"] {
+    --pig: light-dark(#b8613e, #e08c66);
+  }
 
   .painted-tag {
     position: relative;
@@ -383,6 +389,39 @@ body {
     rotate: 0.8deg;
   }
 
+  /* Debug log: taped cards, each tilted a little differently */
+  .debug-card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    rotate: -0.5deg;
+    transition: translate 0.2s;
+  }
+  .debug-card:nth-child(3n + 2) {
+    rotate: 0.4deg;
+  }
+  .debug-card:nth-child(3n) {
+    rotate: -0.2deg;
+  }
+  .debug-card:hover {
+    translate: 0 -2px;
+  }
+  .debug-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .debug-card summary::-webkit-details-marker {
+    display: none;
+  }
+  .debug-toggle {
+    display: inline-block;
+    transition: rotate 0.2s;
+  }
+  .debug-card details[open] .debug-toggle {
+    rotate: 45deg;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
@@ -396,6 +435,11 @@ body {
       display: none;
     }
     .arch g {
+      transition: none;
+    }
+
+    .debug-card,
+    .debug-toggle {
       transition: none;
     }
   }

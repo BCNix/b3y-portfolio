@@ -26,7 +26,9 @@ export type Pigment =
   | "cadmium"
   | "dioxazine"
   | "paynes-grey"
-  | "sap";
+  | "sap"
+  | "yellow-ochre"
+  | "burnt-sienna";
 
 export type StackItem = {
   name: string;
@@ -61,6 +63,7 @@ export type BuiltProject = ProjectBase & {
   outcome: string;
   results?: Result[];
   liveUrl?: string;
+  debugLog?: string;
 };
 
 export type PlannedProject = ProjectBase & {
@@ -197,6 +200,7 @@ export const projects: Project[] = [
       { label: "Deploy time" },
       { label: "Monthly cost" },
     ],
+    debugLog: "DEBUG-LOG.md",
   },
   {
     slug: "expense-tracker",

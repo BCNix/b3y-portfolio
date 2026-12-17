@@ -7,6 +7,8 @@ import PaintedWord from "@/components/PaintedWord";
 import PortfolioArchitectureFigure from "@/components/PortfolioArchitectureFigure";
 import ProjectStatus from "@/components/ProjectStatus";
 import SpecSheet from "@/components/SpecSheet";
+import DebugLog from "@/components/DebugLog";
+import { readDebugLog } from "@/lib/debugLog";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -70,6 +72,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const index = builtProjects.indexOf(project);
   const number = String(index + 1).padStart(2, "0");
   const next = builtProjects[index + 1];
+  const debugEntries = project.debugLog ? readDebugLog(project.debugLog) : [];
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
@@ -132,6 +135,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
         </StoryRow>
       </section>
+
+      {debugEntries.length > 0 && (
+        <DebugLog
+          entries={debugEntries}
+          fullLogUrl={
+            project.repoUrl &&
+            `${project.repoUrl}/blob/main/${project.debugLog}`
+          }
+        />
+      )}
 
       <nav
         aria-label="More projects"
