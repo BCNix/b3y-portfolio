@@ -249,12 +249,44 @@ body {
     color: var(--pen);
   }
 
+  /* Large sheet: the project page figure */
+  .pinned[data-size="large"] {
+    padding: 72px 64px;
+  }
+  .pinned[data-size="large"] .pinned-paper {
+    padding: 36px 40px;
+    rotate: -0.6deg;
+    box-shadow: 6px 6px 0 var(--line);
+  }
+  .pinned[data-size="large"]:hover .pinned-paper {
+    translate: none;
+  }
+  .pinned[data-size="large"] .pinned-tape {
+    left: 12%;
+    rotate: -5deg;
+  }
+  .pinned[data-size="large"] .pinned-tape-bottom {
+    left: auto;
+    right: 10%;
+    rotate: 3deg;
+  }
+
   @media (max-width: 40rem) {
     .pinned {
       padding: 40px 22px;
     }
     .pinned-paper {
       padding: 20px 14px;
+    }
+
+    /* Until the phone diagram (8b): scroll the wide sheet sideways */
+    .pinned[data-size="large"] {
+      padding: 36px 12px;
+      overflow-x: auto;
+    }
+    .pinned[data-size="large"] .pinned-paper {
+      padding: 16px;
+      min-width: 560px;
     }
   }
 

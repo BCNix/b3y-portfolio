@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { builtProjects, getProject } from "@/data/site";
 import PaintedTags from "@/components/PaintedTags";
 import PaintedWord from "@/components/PaintedWord";
-import PinnedSheet from "@/components/PinnedSheet";
-import PortfolioArchitecture from "@/components/PortfolioArchitecture";
+import PortfolioArchitectureFigure from "@/components/PortfolioArchitectureFigure";
 import ProjectStatus from "@/components/ProjectStatus";
 import SpecSheet from "@/components/SpecSheet";
 
@@ -73,7 +72,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const next = builtProjects[index + 1];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
       <p className="flex items-center justify-between pt-10">
         <Link href="/#projects" className="text-muted hover:text-ink">
           ← All projects
@@ -96,14 +95,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <SpecSheet project={project} />
       </div>
 
-      {/* Step 8 turns this into the big sheet with the Visit/Deploy toggle */}
-      <PinnedSheet
-        number={1}
-        caption={project.figure.caption}
-        className="max-w-5xl"
-      >
-        {project.figure.kind === "diagram" && <PortfolioArchitecture />}
-      </PinnedSheet>
+      {project.figure.kind === "diagram" && <PortfolioArchitectureFigure />}
 
       <section aria-label="Case study" className="mt-24">
         <StoryRow number="01" label="Problem">
