@@ -19,14 +19,16 @@ export default function NavLink({
 }: NavLinkProps) {
   const pathname = usePathname();
   const isCurrent = match ? pathname.startsWith(match) : false;
+  const isSection = href.includes("#");
+  const Tag = isSection ? "a" : Link;
 
   return (
-    <Link
+    <Tag
       href={href}
       className={className}
       aria-current={isCurrent ? "true" : undefined}
     >
       {children}
-    </Link>
+    </Tag>
   );
 }

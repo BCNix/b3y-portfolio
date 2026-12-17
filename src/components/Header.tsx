@@ -24,7 +24,7 @@ export default function Header() {
         >
           <span
             aria-hidden="true"
-            className="flex size-[30px] items-center justify-center border-[1.5px] border-ink font-mono text-xs"
+            className="flex size-7.5 items-center justify-center border-[1.5px] border-ink font-mono text-xs"
           >
             b<span className="text-accent">n</span>
           </span>
@@ -33,7 +33,7 @@ export default function Header() {
 
         <nav
           aria-label="Main"
-          className="order-last -mx-4 mt-3 w-[calc(100%+2rem)] border-t border-line px-4 sm:order-none sm:mx-0 sm:mt-0 sm:ml-auto sm:w-auto sm:border-0 sm:px-0"
+          className="order-last -mx-4 mt-3 w-[calc(100%+2rem)] border-t border-line px-4 sm:order-0 sm:mx-0 sm:mt-0 sm:ml-auto sm:w-auto sm:border-0 sm:px-0"
         >
           <ul className="flex h-11 items-center gap-6 sm:h-auto sm:gap-7">
             {navItems.map((item) => (
@@ -61,12 +61,13 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Link
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
+        <a
           href="/#contact"
           className="bg-ink px-3.5 py-2 text-sm font-medium text-paper hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:px-4 sm:text-[15px]"
         >
           Contact
-        </Link>
+        </a>
       </div>
     </header>
   );

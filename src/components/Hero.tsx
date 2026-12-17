@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { certifications, hero } from "@/data/site";
 import { formatMonth } from "@/lib/format";
@@ -33,18 +32,21 @@ export default function Hero() {
           {hero.lead}
         </p>
         <div className="mt-7 flex flex-wrap gap-2 motion-safe:animate-rise motion-safe:[animation-delay:240ms]">
-          <Link
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
+          <a
             href="/#projects"
             className={`bg-ink px-4.5 py-3 font-medium text-paper hover:opacity-90 ${focusRing}`}
           >
             See my work
-          </Link>
-          <Link
+          </a>
+
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
+          <a
             href="/#contact"
             className={`border border-ink px-4.5 py-3 font-medium text-ink hover:bg-ink hover:text-paper ${focusRing}`}
           >
             Send a message
-          </Link>
+          </a>
         </div>
       </div>
 
