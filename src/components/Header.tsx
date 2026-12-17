@@ -1,4 +1,3 @@
-import Link from "next/link";
 import NavLink from "@/components/NavLink";
 import { profile } from "@/data/site";
 
@@ -18,7 +17,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4 pt-3 sm:flex-nowrap sm:px-8 sm:py-4">
-        <Link
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link does nothing when you're already on "/", so the logo wouldn't scroll back to the top */}
+        <a
           href="/"
           className="flex flex-1 items-center gap-2.5 font-medium text-ink sm:flex-none"
         >
@@ -29,7 +29,7 @@ export default function Header() {
             b<span className="text-accent">n</span>
           </span>
           {profile.name}
-        </Link>
+        </a>
 
         <nav
           aria-label="Main"

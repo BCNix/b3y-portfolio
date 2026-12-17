@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { certifications, hero } from "@/data/site";
 import { formatMonth } from "@/lib/format";
-
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+import { buttonPrimary, buttonSecondary } from "@/lib/buttons";
 
 const latest = certifications.find((cert) => cert.status === "earned");
 const next = certifications.find((cert) => cert.status === "planned");
@@ -33,18 +31,12 @@ export default function Hero() {
         </p>
         <div className="mt-7 flex flex-wrap gap-2 motion-safe:animate-rise motion-safe:[animation-delay:240ms]">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
-          <a
-            href="/#projects"
-            className={`bg-ink px-4.5 py-3 font-medium text-paper hover:opacity-90 ${focusRing}`}
-          >
+          <a href="/#projects" className={buttonPrimary}>
             See my work
           </a>
 
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
-          <a
-            href="/#contact"
-            className={`border border-ink px-4.5 py-3 font-medium text-ink hover:bg-ink hover:text-paper ${focusRing}`}
-          >
+          <a href="/#contact" className={buttonSecondary}>
             Send a message
           </a>
         </div>
