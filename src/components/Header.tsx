@@ -2,7 +2,7 @@ import NavLink from "@/components/NavLink";
 import { profile } from "@/data/site";
 
 const navItems = [
-  { label: "Projects", href: "/#projects", match: "/projects/" },
+  { label: "Projects", href: "/projects/", match: "/projects/" },
   { label: "About", href: "/#about" },
 ];
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { builtProjects, projects } from "@/data/site";
 import PaintedWord from "@/components/PaintedWord";
 import ProjectCard from "@/components/ProjectCard";
@@ -41,6 +42,15 @@ export default function ProjectsSection() {
           </li>
         )}
       </ul>
+      <Link
+        href="/projects/"
+        className="mt-16 inline-flex items-baseline gap-2 border-t border-line pt-6 font-medium hover:text-accent md:mt-20"
+      >
+        See all projects
+        <span aria-hidden="true" className="text-accent">
+          →
+        </span>
+      </Link>
     </section>
   );
 }

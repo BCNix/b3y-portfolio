@@ -22,7 +22,7 @@ export default function NotFound() {
           The link may be old, or there might be a typo in the address.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
-          <Link href="/#projects" className={buttonPrimary}>
+          <Link href="/projects/" className={buttonPrimary}>
             See all projects
           </Link>
           <Link href="/" className={buttonSecondary}>

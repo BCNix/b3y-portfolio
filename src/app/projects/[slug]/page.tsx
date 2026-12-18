@@ -9,6 +9,7 @@ import ProjectStatus from "@/components/ProjectStatus";
 import SpecSheet from "@/components/SpecSheet";
 import DebugLog from "@/components/DebugLog";
 import { readDebugLog } from "@/lib/debugLog";
+import BackLink from "@/components/BackLink";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -77,10 +78,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
       <p className="flex items-center justify-between pt-10">
-        <Link href="/#projects" className="text-muted hover:text-ink">
-          ← All projects
-        </Link>
-        <span className={monoLabel}>Project {number}</span>
+        <BackLink fallback="/projects/" className="text-muted hover:text-ink">
+          ← Back
+        </BackLink>
+        <span className={monoLabel}>
+          <Link
+            href="/projects/"
+            className="border-b border-line pb-0.5 hover:text-ink"
+          >
+            All projects
+          </Link>{" "}
+          · Project {number}
+        </span>
       </p>
 
       <div className="grid items-end gap-10 pt-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:gap-16 lg:pb-18">
@@ -151,10 +160,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         className="mt-28 mb-24 grid border-t border-line sm:grid-cols-2"
       >
         <Link
-          href="/#projects"
+          href="/projects/"
           className="flex flex-col gap-1.5 py-7 text-2xl hover:text-accent"
         >
-          <span className={monoLabel}>Back</span>← All projects
+          <span className={monoLabel}>Every project</span>← All projects
         </Link>
         {next && (
           <Link

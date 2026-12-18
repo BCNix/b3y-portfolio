@@ -422,6 +422,29 @@ body {
     rotate: 45deg;
   }
 
+  /* Project list: compact rows with a small tilted sheet */
+  .project-mini {
+    background: var(--color-sheet);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--line);
+    padding: 6px;
+    rotate: -1.2deg;
+    transition: translate 0.2s;
+  }
+  .project-row:nth-child(2n) .project-mini {
+    rotate: 1deg;
+  }
+  .project-mini-blank {
+    background: transparent;
+    border: 1.5px dashed
+      light-dark(rgb(92 87 76 / 0.45), rgb(163 157 144 / 0.45));
+    box-shadow: none;
+    color: var(--muted);
+  }
+  .project-row:hover .project-mini {
+    translate: 0 -2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
@@ -439,7 +462,8 @@ body {
     }
 
     .debug-card,
-    .debug-toggle {
+    .debug-toggle,
+    .project-mini {
       transition: none;
     }
   }
