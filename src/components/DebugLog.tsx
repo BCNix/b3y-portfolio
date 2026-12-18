@@ -47,7 +47,7 @@ export default function DebugLog({ entries, fullLogUrl }: DebugLogProps) {
           <li key={entry.number} className="debug-card">
             <span aria-hidden="true" className="pinned-tape" />
             <details>
-              <summary className="flex flex-col gap-2 px-5.5 pt-6 pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              <summary className="flex flex-col gap-2 px-5.5 pt-6 pb-5">
                 <span className={term}>
                   #{entry.number} · {entry.date}
                 </span>
@@ -97,7 +97,7 @@ export default function DebugLog({ entries, fullLogUrl }: DebugLogProps) {
           href={fullLogUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-9 inline-flex gap-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="mt-9 inline-flex gap-2 font-medium"
         >
           Read the full debug log on GitHub
           <span aria-hidden="true" className="text-accent">

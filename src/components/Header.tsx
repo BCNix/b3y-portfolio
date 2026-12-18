@@ -10,7 +10,6 @@ const linkClass =
   "relative py-1.5 text-muted transition-colors hover:text-ink " +
   "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-accent " +
   "after:origin-left after:scale-x-0 after:transition-transform hover:after:scale-x-100 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent " +
   "aria-[current=true]:text-ink aria-[current=true]:after:scale-x-100";
 
 export default function Header() {
@@ -64,7 +63,7 @@ export default function Header() {
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link skips the scroll when the URL already ends in this #hash */}
         <a
           href="/#contact"
-          className="bg-ink px-3.5 py-2 text-sm font-medium text-paper hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:px-4 sm:text-[15px]"
+          className="bg-ink px-3.5 py-2 text-sm font-medium text-paper hover:opacity-90 sm:px-4 sm:text-[15px]"
         >
           Contact
         </a>

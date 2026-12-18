@@ -67,6 +67,20 @@ body {
   font-family: var(--font-serif);
 }
 
+/* The badge sway */
+@property --sway {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
 @layer components {
   /* Watercolor pigments for tech tags */
   [data-pigment="lamp-black"] {
@@ -445,6 +459,136 @@ body {
     translate: 0 -2px;
   }
 
+  /* Certification shelf */
+  .cert-band {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 44px;
+  }
+
+  /* 3D badge */
+  .badge3d-stage {
+    position: relative;
+    perspective: 800px;
+    cursor: grab;
+    touch-action: pan-y; /* phones: vertical swipes still scroll the page */
+    user-select: none;
+  }
+  .badge3d-stage:active {
+    cursor: grabbing;
+  }
+  .badge3d {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(8deg)
+      rotateY(
+        calc(-18deg + var(--angle, 0deg) + var(--hover, 0deg) + var(--sway))
+      );
+    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+    animation: badge-sway 6s ease-in-out infinite;
+  }
+  .badge3d[data-still] {
+    animation: none;
+  }
+  .badge3d[data-dragging] {
+    transition: none;
+  }
+  .badge3d-layer {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .badge3d-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .badge3d-edge {
+    filter: brightness(0.55) saturate(0.5);
+  }
+  .badge3d-planned {
+    color: var(--muted);
+  }
+  .badge3d-planned .badge3d-edge {
+    filter: none;
+    opacity: 0.35;
+  }
+  .badge3d-shine {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(0.5px);
+    mask-size: 100% 100%;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.3) 42%,
+      transparent 64%
+    );
+    pointer-events: none;
+  }
+  .badge3d-front {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: inherit;
+  }
+  .badge3d-front:focus-visible {
+    outline: none;
+  }
+  .badge3d-stage:has(.badge3d-front:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 10px;
+    border-radius: 50%;
+  }
+  .badge3d-front,
+  .badge3d-back {
+    backface-visibility: hidden;
+  }
+  .badge3d-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 4%, 90% 27%, 90% 73%, 50% 96%, 10% 73%, 10% 27%);
+    background: var(--color-sheet);
+    color: #1d1b16;
+  }
+  .badge3d-planned .badge3d-back {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .badge3d-back-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 30px;
+    text-align: center;
+  }
+  .badge3d-shadow {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -26px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(29 27 22 / 0.22),
+      transparent
+    );
+  }
+  @keyframes badge-sway {
+    0%,
+    100% {
+      --sway: -8deg;
+    }
+    50% {
+      --sway: 30deg;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
@@ -464,6 +608,11 @@ body {
     .debug-card,
     .debug-toggle,
     .project-mini {
+      transition: none;
+    }
+
+    .badge3d {
+      animation: none;
       transition: none;
     }
   }

@@ -14,8 +14,14 @@ export type Profile = {
   about: string[]; // one string per paragraph
 };
 
+export type Fact = {
+  label: string;
+  value: string;
+};
+
 export type SkillGroup = {
   name: string;
+  pigment: Pigment;
   items: string[];
 };
 
@@ -112,15 +118,24 @@ export const profile: Profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bielynavarette" },
   ],
   about: [
-    "I started in technical support in 2014. Helping people solve real problems taught me to listen, troubleshoot, and explain things simply. I studied Electronics Engineering (BSc), which gave me a strong base in how electronic devices work. Over time, I moved from fixing problems to building software.",
-    "Today I work full-time as a Technical Support Analyst. At the same company, I also work part-time as a Customer Success Manager and junior software developer. I build frontends with React, including this site. I passed the AWS Certified Cloud Practitioner exam in October 2026, and I'm now learning backend development and cloud architecture by building real projects.",
-    "I want a full-stack developer role where I can analyze problems, write code, and debug across the whole stack. I'm working toward the AWS Solutions Architect – Associate certification (planned for 2027) so I can design and run reliable cloud systems. I'm looking for a team that values continuous learning and clear communication.",
+    "I've worked in tech support for over eight years. I started out repairing hardware, moved into network engineering, and now support a cloud platform used by enterprise customers.",
+    "The part I enjoy most is finding out why something broke. A quick fix gets a customer working again, but the real fix stops it from happening next time. So I dig for the root cause, work with our developers to fix it, and write it up so the next person doesn't start from zero.",
+    "Wanting to understand the code behind those problems is what got me into development. I build with React and TypeScript, and I'm learning backend, SQL, and cloud, mostly on AWS and Cloudflare. This site is one of those projects.",
+    "I studied Electronics Engineering, and I'm now working toward the AWS Solutions Architect – Associate certification.",
   ],
 };
+
+export const glance: Fact[] = [
+  { label: "Based in", value: "Victoria, BC" },
+  { label: "Open to", value: "Remote, or hybrid" },
+  { label: "Studied", value: "BSc Electronics Engineering" },
+  { label: "Experience", value: "8+ years" },
+];
 
 export const skills: SkillGroup[] = [
   {
     name: "Frontend",
+    pigment: "prussian",
     items: [
       "React",
       "Next.js",
@@ -132,9 +147,14 @@ export const skills: SkillGroup[] = [
       "Vite",
     ],
   },
-  { name: "Backend", items: ["Cloudflare Workers", "REST APIs", "Zod"] },
+  {
+    name: "Backend",
+    pigment: "cadmium",
+    items: ["Cloudflare Workers", "REST APIs", "Zod"],
+  },
   {
     name: "Cloud",
+    pigment: "cerulean",
     items: [
       "AWS fundamentals (Cloud Practitioner certified)",
       "Cloudflare (DNS, Workers, Turnstile)",
@@ -142,6 +162,7 @@ export const skills: SkillGroup[] = [
   },
   {
     name: "DevOps",
+    pigment: "dioxazine",
     items: [
       "Git/GitHub",
       "GitHub Actions",
@@ -152,20 +173,22 @@ export const skills: SkillGroup[] = [
   },
   {
     name: "Troubleshooting",
+    pigment: "sap",
     items: [
       "Debugging",
       "Root-cause analysis",
-      "10+ years of technical support",
+      "8+ years of technical support",
       "Documentation",
     ],
   },
   {
     name: "Tools",
+    pigment: "paynes-grey",
     items: [
       "VS Code",
       "Command line",
       "Figma",
-      "Claude Code (AI-assisted development)",
+      "Claude (AI-assisted development)",
     ],
   },
 ];
@@ -234,7 +257,7 @@ export const certifications: Certification[] = [
 
 export const hero: Hero = {
   eyebrow: "Open to full-stack roles · Remote or hybrid",
-  headline: "I spent twelve years fixing things.",
+  headline: "I spent eight years fixing things.",
   headlineAccent: "Now I build them.",
   lead: "Full-stack developer working on AWS and Cloudflare.",
 };

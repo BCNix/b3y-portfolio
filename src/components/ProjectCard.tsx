@@ -14,7 +14,7 @@ type ProjectCardProps = {
 };
 
 const subLink =
-  "relative z-10 border-b border-line pb-0.5 font-mono text-xs tracking-wider text-muted uppercase hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "relative z-10 border-b border-line pb-0.5 font-mono text-xs tracking-wider text-muted uppercase hover:text-ink";
 
 function CardFigure({ figure }: { figure: ProjectFigure }) {
   if (figure.kind === "diagram") return <PortfolioArchitectureSmall />;

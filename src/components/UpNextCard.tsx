@@ -49,7 +49,7 @@ export default function UpNextCard({
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/gh mt-7 inline-flex items-baseline gap-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group/gh mt-7 inline-flex items-baseline gap-2 font-medium"
           >
             Follow along on GitHub
             <span
