@@ -15,7 +15,7 @@ const plannedCount = projects.length - builtProjects.length;
 export default function ProjectsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 sm:px-8 md:pb-32">
-      <p className="flex items-center justify-between pt-10">
+      <p className="flex items-center justify-between pt-10" data-reveal="">
         <Link href="/" className="text-muted hover:text-ink">
           ← Home
         </Link>
@@ -24,15 +24,21 @@ export default function ProjectsPage() {
         </span>
       </p>
 
-      <h1 className="mt-10 max-w-200 text-[2.875rem] leading-[1.02] tracking-[-0.035em] md:text-[4.75rem]">
+      <h1
+        className="mt-10 max-w-200 text-[2.875rem] leading-[1.02] tracking-[-0.035em] md:text-[4.75rem]"
+        data-reveal="1"
+      >
         Everything I&apos;ve <PaintedWord>built</PaintedWord>.
       </h1>
-      <p className="mt-4.5 max-w-140 text-[1.3125rem] leading-normal text-muted">
+      <p
+        className="mt-4.5 max-w-140 text-[1.3125rem] leading-normal text-muted"
+        data-reveal="2"
+      >
         Each project opens a case study: the problem, how it&apos;s built, and
         what broke along the way.
       </p>
 
-      <div className="mt-14">
+      <div className="mt-14" data-reveal="3">
         <ProjectList projects={builtProjects} upNext={upNext} />
       </div>
     </main>

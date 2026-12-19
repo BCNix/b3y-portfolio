@@ -18,7 +18,10 @@ export default function ContactSection() {
       </SectionHeading>
 
       <div className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] lg:grid-rows-[auto_1fr]">
-        <div className="space-y-2 text-[1.1875rem] leading-relaxed">
+        <div
+          className="space-y-2 text-[1.1875rem] leading-relaxed"
+          data-reveal=""
+        >
           <p>
             I&apos;m open to full-stack roles, remote or hybrid, and to small
             freelance builds.
@@ -27,7 +30,10 @@ export default function ContactSection() {
         </div>
 
         {/* Phones: after the ticket. Wide screens: under the intro */}
-        <div className="order-last lg:order-0 lg:col-start-1 lg:row-start-2">
+        <div
+          className="order-last lg:order-0 lg:col-start-1 lg:row-start-2"
+          data-reveal="2"
+        >
           <p className={term}>Or email me directly</p>
           <CopyEmail address={profile.email} />
 
@@ -48,7 +54,10 @@ export default function ContactSection() {
           </div>
         </div>
 
-        <div className="self-start lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div
+          className="self-start lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          data-reveal="1"
+        >
           <ContactForm />
         </div>
       </div>

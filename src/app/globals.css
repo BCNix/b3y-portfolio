@@ -710,6 +710,82 @@ body {
     border-top: 1px solid #34312a;
   }
 
+  /* Scroll reveal: content rises in the first time it scrolls into view.
+     ScrollReveal sets data-reveal-on and data-shown. Content is only
+     hidden when JavaScript runs and reduced motion is off. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    [data-reveal]:not([data-shown]) {
+      opacity: 0;
+      translate: 0 1.1rem;
+    }
+    /* Safety net: if ScrollReveal never starts, show everything after 3s */
+    :root:not([data-reveal-on]) [data-reveal]:not([data-shown]) {
+      animation: reveal-failsafe 0s 3s forwards;
+    }
+
+    [data-reveal="1"] {
+      --reveal-delay: 90ms;
+    }
+    [data-reveal="2"] {
+      --reveal-delay: 180ms;
+    }
+    [data-reveal="3"] {
+      --reveal-delay: 270ms;
+    }
+
+    [data-reveal][data-shown] {
+      animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)
+        var(--reveal-delay, 0ms) both;
+    }
+
+    /* Paper sheets settle, as if just dropped on the desk */
+    [data-reveal][data-shown].spec-sheet {
+      animation:
+        reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both,
+        settle 0.9s cubic-bezier(0.2, 0.8, 0.25, 1.15) var(--reveal-delay, 0ms)
+          both;
+    }
+    [data-shown] :is(.pinned-paper, .ticket) {
+      animation: settle 0.9s cubic-bezier(0.2, 0.8, 0.25, 1.15)
+        calc(var(--reveal-delay, 0ms) + 80ms) both;
+    }
+
+    /* The heading's watercolor word paints in from the left */
+    [data-reveal-on] [data-reveal]:not([data-shown]) .painted-word::before {
+      clip-path: inset(-20% 100% -20% -10%);
+    }
+    [data-shown] .painted-word::before {
+      animation: paint 0.9s cubic-bezier(0.6, 0, 0.2, 1)
+        calc(var(--reveal-delay, 0ms) + 350ms) both;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 1.1rem;
+    }
+  }
+  @keyframes reveal-failsafe {
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: rotate(2.5deg) translateY(0.8rem);
+    }
+  }
+  @keyframes paint {
+    from {
+      clip-path: inset(-20% 100% -20% -10%);
+    }
+    to {
+      clip-path: inset(-20% -10% -20% -10%);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;

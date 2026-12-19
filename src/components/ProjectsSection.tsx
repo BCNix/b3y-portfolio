@@ -24,7 +24,7 @@ export default function ProjectsSection() {
 
       <ul className="mt-14 flex flex-col gap-18 md:gap-24">
         {largeProjects.map((project, index) => (
-          <li key={project.slug}>
+          <li key={project.slug} data-reveal="">
             <ProjectCard
               project={project}
               figureNumber={index + 1}
@@ -33,7 +33,7 @@ export default function ProjectsSection() {
           </li>
         ))}
         {upNext && (
-          <li>
+          <li data-reveal="">
             <UpNextCard
               project={upNext}
               figureNumber={largeProjects.length + 1}
@@ -44,6 +44,7 @@ export default function ProjectsSection() {
       </ul>
       <Link
         href="/projects/"
+        data-reveal=""
         className="mt-16 inline-flex items-baseline gap-2 border-t border-line pt-6 font-medium hover:text-accent md:mt-20"
       >
         See all projects

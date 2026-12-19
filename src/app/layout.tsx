@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WatercolorFilters from "@/components/WatercolorFilters";
 import { NavigationTracker } from "@/components/BackLink";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <NavigationTracker />
+        <ScrollReveal />
         <WatercolorFilters />
         <Header />
         {children}
