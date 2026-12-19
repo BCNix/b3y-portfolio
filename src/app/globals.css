@@ -70,7 +70,18 @@ body {
 /* The badge sway */
 @property --sway {
   syntax: "<angle>";
-  inherits: false;
+  inherits: true;
+  initial-value: 0deg;
+}
+/* Registered so they can be animated, and the shine can follow them */
+@property --angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --hover {
+  syntax: "<angle>";
+  inherits: true;
   initial-value: 0deg;
 }
 
@@ -485,11 +496,14 @@ body {
       rotateY(
         calc(-18deg + var(--angle, 0deg) + var(--hover, 0deg) + var(--sway))
       );
-    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+    transition:
+      --angle 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+      --hover 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
     animation: badge-sway 6s ease-in-out infinite;
+    --edge: #9aa1a4;
   }
-  .badge3d[data-still] {
-    animation: none;
+  .badge3d[data-active] {
+    animation-play-state: paused;
   }
   .badge3d[data-dragging] {
     transition: none;
@@ -505,15 +519,16 @@ body {
     height: 100%;
     pointer-events: none;
   }
-  .badge3d-edge {
-    filter: brightness(0.55) saturate(0.5);
-  }
   .badge3d-planned {
     color: var(--muted);
+    --edge: color-mix(in srgb, var(--muted) 45%, var(--paper));
   }
-  .badge3d-planned .badge3d-edge {
-    filter: none;
-    opacity: 0.35;
+  .badge3d-wall {
+    position: absolute;
+    background: color-mix(in srgb, var(--edge), #000 var(--dark));
+  }
+  .badge3d-planned .badge3d-wall {
+    background: color-mix(in srgb, var(--edge), #000 calc(var(--dark) * 0.4));
   }
   .badge3d-shine {
     position: absolute;
@@ -521,11 +536,15 @@ body {
     transform: translateZ(0.5px);
     mask-size: 100% 100%;
     background: linear-gradient(
-      105deg,
-      transparent 20%,
-      rgb(255 255 255 / 0.3) 42%,
-      transparent 64%
-    );
+        105deg,
+        transparent 36%,
+        rgb(255 255 255 / 0.14) 45%,
+        rgb(255 255 255 / 0.55) 50%,
+        rgb(255 255 255 / 0.14) 55%,
+        transparent 64%
+      )
+      calc(50% + 75% * sin(var(--angle) + var(--hover) + var(--sway))) 0 / 300%
+      100% no-repeat;
     pointer-events: none;
   }
   .badge3d-front {
@@ -550,7 +569,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    clip-path: polygon(50% 4%, 90% 27%, 90% 73%, 50% 96%, 10% 73%, 10% 27%);
     --accent: #1e6b47;
     background: var(--color-sheet);
     color: #1d1b16;

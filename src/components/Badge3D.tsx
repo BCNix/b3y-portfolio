@@ -11,9 +11,38 @@ type Badge3DProps = {
   size?: number;
 };
 
-const LAYERS = 10; // copies stacked behind the face = thickness
-const STEP = 1.5; // px between copies
-const DEPTH = LAYERS * STEP;
+const DEPTH = 15; // px of thickness
+
+// The badge's hexagon, in % of its size (measured from the AWS image).
+// The walls, the back face and the planned badge all use it, so they line up.
+const HEX: [number, number][] = [
+  [50, 1.3],
+  [91.7, 25.3],
+  [91.7, 74.7],
+  [50, 98.3],
+  [8.3, 74.7],
+  [8.3, 25.3],
+];
+const HEX_CLIP = `polygon(${HEX.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
+const HEX_POINTS = HEX.map(([x, y]) => `${x},${y}`).join(" ");
+
+// One wall per side of the hexagon: centred on the side, as long as it,
+// and darker the more it faces away from the light (top left)
+const WALLS = HEX.map(([x1, y1], i) => {
+  const [x2, y2] = HEX[(i + 1) % HEX.length];
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+  const facing = (dy * -0.5 + dx * 0.85) / length; // -1 away … 1 toward
+  return {
+    left: (x1 + x2) / 2,
+    top: (y1 + y2) / 2,
+    length,
+    angle: (Math.atan2(dy, dx) * 180) / Math.PI,
+    dark: Math.round(35 - 20 * facing),
+  };
+});
+
 const DRAG_START = 6; // px before a press counts as a drag
 const DEG_PER_PX = 1.1; // how far a drag turns the badge
 const HOVER_TURN = 30; // degrees across the full width on hover
@@ -45,23 +74,13 @@ export default function Badge3D({
     setFlipped(Math.round(degrees / 180) % 2 !== 0);
   }
 
-  // The idle sway stops for good the first time someone touches the
-  // badge, frozen at its current angle so nothing jumps
-  function stopSway() {
-    const el = badgeRef.current;
-    if (!el || el.hasAttribute("data-still")) return;
-    const sway = getComputedStyle(el).getPropertyValue("--sway") || "0deg";
-    el.style.setProperty("--sway", sway);
-    el.style.transition = "none";
-    el.setAttribute("data-still", "");
-    // Turn the transition back on after the browser has drawn the frozen angle
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => (el.style.transition = "")),
-    );
+  // The idle sway pauses while the mouse is on the badge or it's being
+  // dragged, and carries on from the same angle when you let go
+  function pauseSway(paused: boolean) {
+    badgeRef.current?.toggleAttribute("data-active", paused);
   }
 
   function flip() {
-    stopSway();
     turnTo(angle.current + 180);
   }
 
@@ -69,7 +88,7 @@ export default function Badge3D({
   // so the badge never jumps to face the mouse
   function hover(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
-    stopSway();
+    pauseSway(true);
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width; // 0 … 1
     hoverStart.current ??= x;
@@ -78,12 +97,14 @@ export default function Badge3D({
 
   function handleLeave() {
     hoverStart.current = null;
-    if (!drag.current) setVar("--hover", "0deg");
+    if (drag.current) return;
+    setVar("--hover", "0deg");
+    pauseSway(false);
   }
 
   function handleDown(event: React.PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
-    stopSway();
+    pauseSway(true);
     drag.current = {
       startX: event.clientX,
       startAngle: angle.current,
@@ -130,6 +151,7 @@ export default function Badge3D({
   function handleCancel() {
     drag.current = null;
     badgeRef.current?.removeAttribute("data-dragging");
+    pauseSway(false);
   }
 
   const face = (className: string) =>
@@ -140,7 +162,6 @@ export default function Badge3D({
         width={size}
         height={size}
         draggable={false}
-        loading="eager"
         className={className}
       />
     ) : (
@@ -149,13 +170,16 @@ export default function Badge3D({
         width={size}
         height={size}
         className={className}
+        style={{ clipPath: HEX_CLIP }}
       >
         <polygon
-          points="50,4 90,27 90,73 50,96 10,73 10,27"
+          points={HEX_POINTS}
           fill="var(--paper)"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="2"
           strokeDasharray="4 4"
+          pathLength={288}
+          strokeDashoffset="2"
         />
         <text
           x="50"
@@ -185,18 +209,24 @@ export default function Badge3D({
           ref={badgeRef}
           className={src ? "badge3d" : "badge3d badge3d-planned"}
         >
-          {/* Thickness: darker copies stacked behind the face */}
-          {Array.from({ length: LAYERS }, (_, i) => (
+          {/* Thickness: a solid wall along each side of the hexagon */}
+          {WALLS.map((wall) => (
             <span
-              key={i}
+              key={wall.angle}
               aria-hidden="true"
-              className="badge3d-layer"
-              style={{ transform: `translateZ(${-(i + 1) * STEP}px)` }}
-            >
-              {face("badge3d-img badge3d-edge")}
-            </span>
+              className="badge3d-wall"
+              style={
+                {
+                  left: `${wall.left}%`,
+                  top: `${wall.top}%`,
+                  width: `${wall.length}%`,
+                  height: DEPTH,
+                  "--dark": `${wall.dark}%`,
+                  transform: `translate(-50%, -50%) translateZ(${-DEPTH / 2}px) rotateZ(${wall.angle}deg) rotateX(-90deg)`,
+                } as React.CSSProperties
+              }
+            />
           ))}
-
           {/* Front: the one keyboard stop. Enter turns it either way. */}
           <button
             type="button"
@@ -219,7 +249,8 @@ export default function Badge3D({
           <div
             className="badge3d-layer badge3d-back"
             style={{
-              transform: `translateZ(${-DEPTH - 0.5}px) rotateY(180deg)`,
+              transform: `translateZ(${-DEPTH}px) rotateY(180deg)`,
+              clipPath: HEX_CLIP,
             }}
             inert={!flipped}
           >
