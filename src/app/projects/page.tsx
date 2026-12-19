@@ -14,7 +14,7 @@ const plannedCount = projects.length - builtProjects.length;
 
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 sm:px-8 md:pb-32">
       <p className="flex items-center justify-between pt-10">
         <Link href="/" className="text-muted hover:text-ink">
           ← Home

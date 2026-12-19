@@ -11,7 +11,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28"
+      className="mx-auto max-w-6xl -scroll-mt-10 px-4 py-20 sm:px-8 md:-scroll-mt-20 md:py-28"
     >
       <SectionHeading number="03" label="Contact" id="contact-title">
         Have a role to fill or a project to <PaintedWord>build</PaintedWord>?

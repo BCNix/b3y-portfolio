@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const debugEntries = project.debugLog ? readDebugLog(project.debugLog) : [];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-8">
       <p className="flex items-center justify-between pt-10">
         <BackLink fallback="/projects/" className="text-muted hover:text-ink">
           ← Back

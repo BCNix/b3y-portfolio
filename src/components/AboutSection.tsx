@@ -14,7 +14,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28"
+      className="mx-auto max-w-6xl -scroll-mt-10 px-4 py-20 sm:px-8 md:-scroll-mt-20 md:py-28"
     >
       <SectionHeading number="02" label="About" id="about-title">
         I like knowing why things <PaintedWord>break</PaintedWord>.
