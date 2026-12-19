@@ -10,6 +10,7 @@ export type Profile = {
   role: string;
   tagline: string;
   location: string;
+  email: string;
   links: Link[];
   about: string[]; // one string per paragraph
 };
@@ -98,6 +99,12 @@ export type PlannedCertification = CertificationBase & {
 
 export type Certification = EarnedCertification | PlannedCertification;
 
+export type ContactTopic = {
+  id: "job" | "freelance" | "other";
+  label: string;
+  pigment: Pigment;
+};
+
 export type Hero = {
   eyebrow: string;
   headline: string;
@@ -113,6 +120,7 @@ export const profile: Profile = {
     "I build full-stack web apps and automate their infrastructure on AWS and Cloudflare.",
   location:
     "Victoria, BC, Canada. Open to remote, or hybrid in Vancouver/Richmond.",
+  email: "biely.cdn@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/BCNix" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bielynavarette" },
@@ -253,6 +261,12 @@ export const certifications: Certification[] = [
     issuer: "Amazon Web Services",
     target: "2027",
   },
+];
+
+export const contactTopics: ContactTopic[] = [
+  { id: "job", label: "Full-time role", pigment: "prussian" },
+  { id: "freelance", label: "Freelance project", pigment: "cadmium" },
+  { id: "other", label: "Just saying hi", pigment: "sap" },
 ];
 
 export const hero: Hero = {

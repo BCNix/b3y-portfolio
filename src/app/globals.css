@@ -589,6 +589,98 @@ body {
     }
   }
 
+  /* Contact: a help-desk ticket on a light sheet */
+  .ticket {
+    position: relative;
+    color-scheme: light; /* light-dark() and form controls stay light on the sheet */
+    background: var(--color-sheet);
+    color: #1d1b16;
+    border: 1px solid #d9d2c2;
+    box-shadow: 6px 6px 0 var(--line);
+    rotate: -0.4deg;
+  }
+  .ticket-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    border-bottom: 1px solid #d9d2c2;
+    color: #5c574c;
+  }
+  .ticket-status {
+    padding: 3px 10px;
+    border: 1px solid #1e6b47;
+    border-radius: 999px;
+    color: #1e6b47;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ticket-status[data-sent] {
+    background: #1e6b47;
+    color: #f3efe6;
+  }
+
+  /* Underlined fields, like writing on paper */
+  .contact-field {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid #bdb5a3;
+    border-radius: 0;
+    color: #1d1b16;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .contact-field:focus {
+    outline: none;
+    border-bottom-color: #1e6b47;
+  }
+  .contact-field::placeholder {
+    color: #a39d90;
+  }
+  /* Ruled lines that scroll with the text */
+  textarea.contact-field {
+    padding: 0;
+    border: 0;
+    line-height: 32px;
+    resize: vertical;
+    background-image: linear-gradient(transparent 31px, #d9d2c2 31px);
+    background-size: 100% 32px;
+    background-attachment: local;
+  }
+
+  /* Topic radios shown as painted tags */
+  .topic-chip {
+    position: relative;
+    isolation: isolate;
+    padding: 6px 12px;
+    border: 1px dashed #bdb5a3;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .topic-chip:has(:checked) {
+    border-color: transparent;
+  }
+  .topic-chip:has(:checked)::before {
+    content: "";
+    position: absolute;
+    inset: 0 1px;
+    z-index: -1;
+    background: color-mix(in srgb, var(--pig) 45%, transparent);
+    filter: url(#wc-edge);
+  }
+  .topic-chip:has(:focus-visible) {
+    outline: 2px solid #1e6b47;
+    outline-offset: 3px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;

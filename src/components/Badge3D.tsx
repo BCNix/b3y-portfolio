@@ -140,6 +140,7 @@ export default function Badge3D({
         width={size}
         height={size}
         draggable={false}
+        loading="eager"
         className={className}
       />
     ) : (
