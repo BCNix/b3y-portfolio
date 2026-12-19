@@ -551,6 +551,7 @@ body {
     align-items: center;
     justify-content: center;
     clip-path: polygon(50% 4%, 90% 27%, 90% 73%, 50% 96%, 10% 73%, 10% 27%);
+    --accent: #1e6b47;
     background: var(--color-sheet);
     color: #1d1b16;
   }
@@ -593,6 +594,7 @@ body {
   .ticket {
     position: relative;
     color-scheme: light; /* light-dark() and form controls stay light on the sheet */
+    --accent: #1e6b47; /* dark green: focus ring stays visible on cream */
     background: var(--color-sheet);
     color: #1d1b16;
     border: 1px solid #d9d2c2;
@@ -643,7 +645,7 @@ body {
     border-bottom-color: #1e6b47;
   }
   .contact-field::placeholder {
-    color: #a39d90;
+    color: #706a5e;
   }
   /* Ruled lines that scroll with the text */
   textarea.contact-field {
