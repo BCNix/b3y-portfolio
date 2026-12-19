@@ -5,7 +5,7 @@ export type Link = {
   href: string;
 };
 
-export type Profile = {
+type Profile = {
   name: string;
   role: string;
   tagline: string;
@@ -15,7 +15,7 @@ export type Profile = {
   about: string[]; // one string per paragraph
 };
 
-export type Fact = {
+type Fact = {
   label: string;
   value: string;
 };
@@ -26,7 +26,7 @@ export type SkillGroup = {
   items: string[];
 };
 
-export type Pigment =
+type Pigment =
   | "lamp-black" // eg: Next.js
   | "prussian" // eg: TypeScript
   | "cerulean"
@@ -278,7 +278,7 @@ export const hero: Hero = {
 
 // Sample of type predicate written as a reusable named function
 // When `isBuilt()` returns true, TypeScript treats `project` as a `BuiltProject`
-export function isBuilt(project: Project): project is BuiltProject {
+function isBuilt(project: Project): project is BuiltProject {
   return project.status !== "planned";
 }
 
