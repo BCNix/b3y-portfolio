@@ -681,6 +681,15 @@ body {
     outline-offset: 3px;
   }
 
+  /* Footer: an ink band that stays dark in light AND dark mode */
+  .ink-band {
+    color-scheme: dark;
+    --accent: #6cc49a;
+    background: #1d1b16;
+    color: #f3efe6;
+    border-top: 1px solid #34312a;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .painted-tag::before {
       transition: none;
