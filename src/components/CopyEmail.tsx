@@ -33,7 +33,7 @@ export default function CopyEmail({ address }: { address: string }) {
       <button
         type="button"
         onClick={copy}
-        className="font-mono text-xs tracking-wider text-muted uppercase hover:text-ink"
+        className="tap-target font-mono text-xs tracking-wider text-muted uppercase hover:text-ink"
       >
         {state === "copied"
           ? "Copied ✓"

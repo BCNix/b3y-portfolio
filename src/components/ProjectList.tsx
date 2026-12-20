@@ -94,7 +94,7 @@ export default function ProjectList({ projects, upNext }: ProjectListProps) {
                 href={upNext.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="col-span-2 justify-self-start font-mono text-xs tracking-wider text-muted uppercase hover:text-ink sm:col-span-1 sm:justify-self-end"
+                className="tap-target col-span-2 justify-self-start font-mono text-xs tracking-wider text-muted uppercase hover:text-ink sm:col-span-1 sm:justify-self-end"
               >
                 Follow on GitHub <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>

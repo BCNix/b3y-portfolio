@@ -67,7 +67,7 @@ export default function PortfolioArchitectureFigure() {
         </div>
       </div>
 
-      <PinnedSheet size="large" className="mt-5">
+      <PinnedSheet size="large" className="mt-5" label="Architecture diagram">
         <PortfolioArchitecture path={path} />
       </PinnedSheet>
 

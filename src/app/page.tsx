@@ -5,7 +5,7 @@ import ContactSection from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
-    <main className="overflow-x-clip">
+    <main id="main" className="overflow-x-clip">
       <Hero />
       <ProjectsSection />
       <AboutSection />

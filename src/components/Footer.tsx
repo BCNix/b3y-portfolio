@@ -94,7 +94,7 @@ export default function Footer() {
           <p className="opacity-60">
             &copy; {new Date().getFullYear()} {profile.name}
           </p>
-          <a href="#top" className={linkClass}>
+          <a href="#top" className={`tap-target ${linkClass}`}>
             Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>

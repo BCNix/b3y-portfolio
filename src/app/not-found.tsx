@@ -10,7 +10,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-4 py-10 sm:px-8 lg:grid-cols-2">
+    <main
+      id="main"
+      className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-4 py-10 sm:px-8 lg:grid-cols-2"
+    >
       <div>
         <p className="font-mono text-xs tracking-wider text-muted uppercase">
           <span className="text-accent">404</span> · Page not found

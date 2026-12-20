@@ -27,6 +27,12 @@ export const metadata: Metadata = {
     template: `%s · ${profile.name}`,
   },
   description: profile.tagline,
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    locale: "en_CA",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${newsreader.variable} ${plexMono.variable} h-full scroll-pt-30 antialiased sm:scroll-pt-22`}
     >
       <body className="min-h-full flex flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <NavigationTracker />
         <ScrollReveal />
         <WatercolorFilters />

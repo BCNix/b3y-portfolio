@@ -7,6 +7,7 @@ type PinnedSheetProps = {
   blank?: boolean;
   size?: SheetSize;
   className?: string;
+  label?: string;
   children: React.ReactNode;
 };
 
@@ -84,6 +85,7 @@ export default function PinnedSheet({
   flip = false,
   blank = false,
   className = "",
+  label,
   children,
 }: PinnedSheetProps) {
   return (
@@ -92,6 +94,9 @@ export default function PinnedSheet({
       data-flip={flip || undefined}
       data-size={size}
       data-blank={blank || undefined}
+      role={label ? "region" : undefined}
+      aria-label={label}
+      tabIndex={label ? 0 : undefined}
     >
       <DraftingGuides size={size} blank={blank} />
       <figure className="pinned-paper">

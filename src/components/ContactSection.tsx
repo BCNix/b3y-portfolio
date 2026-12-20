@@ -45,7 +45,7 @@ export default function ContactSection() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-b border-line pb-0.5 font-mono text-xs tracking-wider text-muted uppercase hover:text-ink"
+                className="tap-target border-b border-line pb-0.5 font-mono text-xs tracking-wider text-muted uppercase hover:text-ink"
               >
                 {link.label} <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>
