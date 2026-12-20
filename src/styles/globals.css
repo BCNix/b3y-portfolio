@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Each file holds one part of the site. Order matters: tokens first,
+   motion last, so its reduced-motion rules win */
+@import "./tokens.css";
+@import "./base.css";
+@import "./paper.css";
+@import "./projects.css";
+@import "./about.css";
+@import "./contact.css";
+@import "./layout.css";
+@import "./motion.css";
