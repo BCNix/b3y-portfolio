@@ -1,0 +1,62 @@
+/* Colors, fonts and animation names. Tailwind turns these into classes like bg-paper, text-ink, font-mono, animate-rise */
+
+/* Workbench palette - light (default) */
+:root {
+  --paper: #f3efe6; /* page background */
+  --surface: #e8e2d4; /* cards, panels */
+  --ink: #1d1b16; /* main text, solid button */
+  --muted: #5c574c; /* secondary text, nav links */
+  --accent: #1e6b47; /* circuit green: underlines, focus, links */
+  --line: #d9d2c2; /* borders, dividers */
+  color-scheme: light dark;
+}
+
+/* Workbench palette - dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171611;
+    --surface: #22201a;
+    --ink: #ece7dc;
+    --muted: #a39d90;
+    --accent: #6cc49a;
+    --line: #34312a;
+  }
+}
+
+/* Turn the tokens into Tailwind classes: bg-paper, text-ink, border-line, ... */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme {
+  --color-sheet: #f3efe6;
+  --animate-rise: rise 0.6s ease-out both;
+  --animate-lift: lift 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.6s ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  @keyframes lift {
+    from {
+      translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

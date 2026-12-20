@@ -1,0 +1,38 @@
+/* On every page: footer, skip link, tap targets */
+
+@layer components {
+  /* Footer: an ink band that stays dark in light AND dark mode */
+  .ink-band {
+    color-scheme: dark;
+    --accent: #6cc49a;
+    background: #1d1b16;
+    color: #f3efe6;
+    border-top: 1px solid #34312a;
+  }
+
+  /* Skip link: hidden until a keyboard user tabs to it */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    translate: 0 -200%;
+  }
+  .skip-link:focus-visible {
+    translate: none;
+  }
+
+  /* Bigger tap area for small text links, without moving the layout */
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::before {
+    content: "";
+    position: absolute;
+    inset: -0.625rem -0.375rem;
+  }
+}

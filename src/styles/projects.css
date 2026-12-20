@@ -1,0 +1,152 @@
+/* Project card, list, architecture diagram, spec sheet, debug log */
+
+@layer components {
+  /* Architecture diagram: ink on the cream sheet, so colors are fixed */
+  .arch {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .arch rect {
+    fill: #f3efe6;
+    stroke: #1d1b16;
+    stroke-width: 1;
+  }
+  .arch rect.hl {
+    stroke: #1e6b47;
+    stroke-width: 1.8;
+  }
+  .arch text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: #1d1b16;
+  }
+  .arch text.s {
+    font-size: 10px;
+    fill: #5c574c;
+  }
+  .arch text.a {
+    fill: #1e6b47;
+  }
+  .arch path {
+    fill: none;
+    stroke: #5c574c;
+    stroke-width: 1.2;
+  }
+  .arch path.a {
+    stroke: #1e6b47;
+  }
+  .arch .arch-head {
+    fill: #5c574c;
+    stroke: none;
+  }
+  .arch .arch-head.a {
+    fill: #1e6b47;
+  }
+  .arch-divider {
+    stroke: #d9d2c2;
+  }
+  .arch .pz {
+    fill: #5c574c;
+  }
+  .arch .pz.a {
+    fill: #1e6b47;
+  }
+
+  /* Dim the path that isn't selected */
+  .arch g {
+    transition: opacity 0.4s;
+  }
+  .arch[data-path="request"] .arch-deploy,
+  .arch[data-path="deploy"] .arch-request {
+    opacity: 0.22;
+  }
+  .arch[data-path="request"] .arch-deploy .arch-pulses,
+  .arch[data-path="deploy"] .arch-request .arch-pulses {
+    display: none;
+  }
+
+  /* Project card */
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .stretched-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+  }
+
+  .project-card:hover .pinned-paper {
+    translate: 0 -3px;
+  }
+  .project-card:hover .drafting-guides path:not(.tick) {
+    stroke-dasharray: 2 2;
+  }
+
+  .spec-sheet {
+    position: relative;
+    padding: 24px 24px 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 5px 5px 0 var(--line);
+    rotate: 0.8deg;
+  }
+
+  /* Debug log: taped cards, each tilted a little differently */
+  .debug-card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    rotate: -0.5deg;
+    transition: translate 0.2s;
+  }
+  .debug-card:nth-child(3n + 2) {
+    rotate: 0.4deg;
+  }
+  .debug-card:nth-child(3n) {
+    rotate: -0.2deg;
+  }
+  .debug-card:hover {
+    translate: 0 -2px;
+  }
+  .debug-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .debug-card summary::-webkit-details-marker {
+    display: none;
+  }
+  .debug-toggle {
+    display: inline-block;
+    transition: rotate 0.2s;
+  }
+  .debug-card details[open] .debug-toggle {
+    rotate: 45deg;
+  }
+
+  /* Project list: compact rows with a small tilted sheet */
+  .project-mini {
+    background: var(--color-sheet);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--line);
+    padding: 6px;
+    rotate: -1.2deg;
+    transition: translate 0.2s;
+  }
+  .project-row:nth-child(2n) .project-mini {
+    rotate: 1deg;
+  }
+  .project-mini-blank {
+    background: transparent;
+    border: 1.5px dashed
+      light-dark(rgb(92 87 76 / 0.45), rgb(163 157 144 / 0.45));
+    box-shadow: none;
+    color: var(--muted);
+  }
+  .project-row:hover .project-mini {
+    translate: 0 -2px;
+  }
+}
