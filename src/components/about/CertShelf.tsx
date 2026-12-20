@@ -1,6 +1,6 @@
 import { certifications } from "@/data/site";
 import { formatMonth } from "@/lib/format";
-import Badge3D from "@/components/Badge3D";
+import Badge3D from "@/components/about/Badge3D";
 
 const small = "font-mono text-[0.62rem] tracking-wider text-muted uppercase";
 const value = "text-[0.95rem]";

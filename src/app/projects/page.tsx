@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { builtProjects, projects } from "@/data/site";
-import PaintedWord from "@/components/PaintedWord";
-import ProjectList from "@/components/ProjectList";
+import PaintedWord from "@/components/ui/PaintedWord";
+import ProjectList from "@/components/projects/ProjectList";
 
 export const metadata: Metadata = {
   title: "All projects",

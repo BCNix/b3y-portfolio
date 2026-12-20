@@ -1,5 +1,5 @@
 import type { PlannedProject } from "@/data/site";
-import PinnedSheet from "@/components/PinnedSheet";
+import PinnedSheet from "@/components/ui/PinnedSheet";
 import { zigzagGrid } from "@/lib/zigzag";
 
 type UpNextCardProps = {

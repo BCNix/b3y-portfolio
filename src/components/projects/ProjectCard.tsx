@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { BuiltProject, ProjectFigure } from "@/data/site";
-import PinnedSheet from "@/components/PinnedSheet";
-import PaintedTags from "@/components/PaintedTags";
-import PortfolioArchitectureSmall from "@/components/PortfolioArchitectureSmall";
+import PinnedSheet from "@/components/ui/PinnedSheet";
+import PaintedTags from "@/components/ui/PaintedTags";
+import PortfolioArchitectureSmall from "@/components/projects/architecture/PortfolioArchitectureSmall";
 import { zigzagGrid } from "@/lib/zigzag";
-import ProjectStatus from "@/components/ProjectStatus";
+import ProjectStatus from "@/components/projects/ProjectStatus";
 
 type ProjectCardProps = {
   project: BuiltProject;

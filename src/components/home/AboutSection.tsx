@@ -1,8 +1,8 @@
 import { glance, profile } from "@/data/site";
-import PaintedWord from "@/components/PaintedWord";
-import SectionHeading from "@/components/SectionHeading";
-import CertShelf from "@/components/CertShelf";
-import SkillTags from "@/components/SkillTags";
+import PaintedWord from "@/components/ui/PaintedWord";
+import SectionHeading from "@/components/ui/SectionHeading";
+import CertShelf from "@/components/about/CertShelf";
+import SkillTags from "@/components/about/SkillTags";
 
 const term = "font-mono text-xs tracking-wider text-muted uppercase";
 

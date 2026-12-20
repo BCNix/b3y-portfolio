@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { builtProjects, getProject } from "@/data/site";
-import PaintedTags from "@/components/PaintedTags";
-import PaintedWord from "@/components/PaintedWord";
-import PortfolioArchitectureFigure from "@/components/PortfolioArchitectureFigure";
-import ProjectStatus from "@/components/ProjectStatus";
-import SpecSheet from "@/components/SpecSheet";
-import DebugLog from "@/components/DebugLog";
+import PaintedTags from "@/components/ui/PaintedTags";
+import PaintedWord from "@/components/ui/PaintedWord";
+import PortfolioArchitectureFigure from "@/components/projects/architecture/PortfolioArchitectureFigure";
+import ProjectStatus from "@/components/projects/ProjectStatus";
+import SpecSheet from "@/components/projects/SpecSheet";
+import DebugLog from "@/components/projects/DebugLog";
 import { readDebugLog } from "@/lib/debugLog";
-import BackLink from "@/components/BackLink";
+import BackLink from "@/components/layout/BackLink";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;

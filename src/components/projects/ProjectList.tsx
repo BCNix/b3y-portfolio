@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { BuiltProject, PlannedProject } from "@/data/site";
-import PaintedTags from "@/components/PaintedTags";
-import PortfolioArchitectureSmall from "@/components/PortfolioArchitectureSmall";
-import ProjectStatus from "@/components/ProjectStatus";
+import PaintedTags from "@/components/ui/PaintedTags";
+import PortfolioArchitectureSmall from "@/components/projects/architecture/PortfolioArchitectureSmall";
+import ProjectStatus from "@/components/projects/ProjectStatus";
 
 type ProjectListProps = {
   projects: BuiltProject[];

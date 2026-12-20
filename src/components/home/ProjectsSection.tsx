@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { builtProjects, projects } from "@/data/site";
-import PaintedWord from "@/components/PaintedWord";
-import ProjectCard from "@/components/ProjectCard";
-import UpNextCard from "@/components/UpNextCard";
-import SectionHeading from "@/components/SectionHeading";
+import PaintedWord from "@/components/ui/PaintedWord";
+import ProjectCard from "@/components/projects/ProjectCard";
+import UpNextCard from "@/components/projects/UpNextCard";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 // The first two built projects get the large cards
 const largeProjects = builtProjects.slice(0, 2);

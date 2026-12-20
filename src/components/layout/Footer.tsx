@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/site";
-import PaintedWord from "@/components/PaintedWord";
+import PaintedWord from "@/components/ui/PaintedWord";
 
 const term = "font-mono text-xs tracking-wider uppercase";
 

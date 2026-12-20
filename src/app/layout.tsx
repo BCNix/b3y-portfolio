@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Newsreader, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/site";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WatercolorFilters from "@/components/WatercolorFilters";
-import { NavigationTracker } from "@/components/BackLink";
-import ScrollReveal from "@/components/ScrollReveal";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import WatercolorFilters from "@/components/layout/WatercolorFilters";
+import { NavigationTracker } from "@/components/layout/BackLink";
+import ScrollReveal from "@/components/layout/ScrollReveal";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",

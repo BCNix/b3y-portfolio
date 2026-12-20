@@ -1,6 +1,6 @@
 import type { DebugEntry } from "@/lib/debugLog";
-import PaintedWord from "@/components/PaintedWord";
-import SectionHeading from "@/components/SectionHeading";
+import PaintedWord from "@/components/ui/PaintedWord";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const SHOWN = 6;
 

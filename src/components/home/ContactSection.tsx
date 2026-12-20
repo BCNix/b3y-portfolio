@@ -1,8 +1,8 @@
 import { profile } from "@/data/site";
-import PaintedWord from "@/components/PaintedWord";
-import SectionHeading from "@/components/SectionHeading";
-import ContactForm from "@/components/ContactForm";
-import CopyEmail from "@/components/CopyEmail";
+import PaintedWord from "@/components/ui/PaintedWord";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ContactForm from "@/components/contact/ContactForm";
+import CopyEmail from "@/components/contact/CopyEmail";
 
 const term = "font-mono text-xs tracking-wider text-muted uppercase";
 

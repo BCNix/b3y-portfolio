@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PaintedWord from "@/components/PaintedWord";
-import PinnedSheet from "@/components/PinnedSheet";
+import PaintedWord from "@/components/ui/PaintedWord";
+import PinnedSheet from "@/components/ui/PinnedSheet";
 import { buttonPrimary, buttonSecondary } from "@/lib/buttons";
 
 export const metadata: Metadata = {

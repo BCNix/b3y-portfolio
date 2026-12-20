@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import PinnedSheet from "@/components/PinnedSheet";
+import PinnedSheet from "@/components/ui/PinnedSheet";
 import PortfolioArchitecture, {
   type DiagramPath,
-} from "@/components/PortfolioArchitecture";
+} from "@/components/projects/architecture/PortfolioArchitecture";
 
 const options: { value: DiagramPath; label: string }[] = [
   { value: "request", label: "How a visit works" },
