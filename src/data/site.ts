@@ -70,7 +70,7 @@ export type BuiltProject = ProjectBase & {
   outcome: string;
   results?: Result[];
   liveUrl?: string;
-  debugLog?: string;
+  debugLog?: string; // path from the repo root, e.g. "src/content/debug-log/<slug>.md"
 };
 
 export type PlannedProject = ProjectBase & {
@@ -231,7 +231,7 @@ export const projects: Project[] = [
       { label: "Deploy time" },
       { label: "Monthly cost" },
     ],
-    debugLog: "DEBUG-LOG.md",
+    debugLog: "src/content/debug-log/portfolio-on-cloudflare.md",
   },
   {
     slug: "expense-tracker",

@@ -12,7 +12,7 @@ export type DebugEntry = {
   lesson: string;
 };
 
-// Parses DEBUG-LOG.md. Runs at BUILD time only (it reads from disk),
+// Parses a debug log (src/content/debug-log/*.md). Runs at BUILD time only (it reads from disk),
 // so never import this from a "use client" component.
 export function readDebugLog(file: string): DebugEntry[] {
   const text = readFileSync(path.join(process.cwd(), file), "utf8");
