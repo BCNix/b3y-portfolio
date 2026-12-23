@@ -9,6 +9,7 @@
     "lint": "eslint",
     "preview": "next build && wrangler dev"
   },
+  "deploy": "next build && wrangler deploy",
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
