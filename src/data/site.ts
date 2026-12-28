@@ -263,6 +263,11 @@ export const certifications: Certification[] = [
   },
 ];
 
+// Public by design: the matching secret key lives only in Cloudflare
+export const turnstileSiteKey = "0x4AAAAAAG-0EijNq_A4V5TP";
+
+export const turnstilePublicTestKey = "1x00000000000000000000AA";
+
 export const contactTopics: ContactTopic[] = [
   { id: "job", label: "Full-time role", pigment: "prussian" },
   { id: "freelance", label: "Freelance project", pigment: "cadmium" },

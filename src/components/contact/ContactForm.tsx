@@ -2,18 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contactTopics, type ContactTopic } from "@/data/site";
+import Turnstile from "@/components/contact/Turnstile";
 
 type Status =
   | { state: "idle" }
   | { state: "sending" }
   | { state: "sent"; ticket: string }
-  | { state: "error" };
+  | { state: "error"; message: string };
+
+const FAILED =
+  "Your ticket didn't go through. Please try again, or email me directly.";
+const STILL_CHECKING =
+  "The spam check hasn't finished. Wait a few seconds and submit again, or email me directly.";
 
 const label = "block font-mono text-xs tracking-wider text-[#5c574c] uppercase";
 
 export default function ContactForm() {
   const [topic, setTopic] = useState<ContactTopic["id"]>("job");
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const [touched, setTouched] = useState(false); // load the spam check on first use
+  const [attempt, setAttempt] = useState(0); // each spam check works only once
+
   const thanksRef = useRef<HTMLParagraphElement>(null);
 
   const queue = contactTopics.find((t) => t.id === topic)?.label;
@@ -26,6 +35,12 @@ export default function ContactForm() {
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (!data["cf-turnstile-response"]) {
+      setTouched(true);
+      setStatus({ state: "error", message: STILL_CHECKING });
+      return;
+    }
+
     setStatus({ state: "sending" });
 
     try {
@@ -38,7 +53,8 @@ export default function ContactForm() {
       const { ticket } = (await response.json()) as { ticket: string };
       setStatus({ state: "sent", ticket });
     } catch {
-      setStatus({ state: "error" });
+      setStatus({ state: "error", message: FAILED });
+      setAttempt((n) => n + 1);
     }
   }
 
@@ -72,7 +88,11 @@ export default function ContactForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6 p-7">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => setTouched(true)}
+          className="space-y-6 p-7"
+        >
           <fieldset>
             <legend className={label}>Type</legend>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -157,13 +177,12 @@ export default function ContactForm() {
 
           {status.state === "error" && (
             <p role="alert" className="text-[0.95rem] text-[#9b3d2a]">
-              Your ticket didn&apos;t go through. Please try again, or email me
-              directly.
+              {status.message}
             </p>
           )}
 
           <div className="flex flex-wrap items-end justify-between gap-5">
-            {/* Cloudflare Turnstile widget goes here in the deploy step */}
+            {touched && <Turnstile key={attempt} />}
             <button
               type="submit"
               disabled={status.state === "sending"}
