@@ -9,7 +9,8 @@
     "lint": "eslint",
     "preview": "next build && wrangler dev",
     "deploy": "next build && wrangler deploy",
-    "types": "wrangler types worker/worker-configuration.d.ts"
+    "types": "wrangler types worker/worker-configuration.d.ts",
+    "infra": "CLOUDFLARE_API_TOKEN=$(security find-generic-password -s cloudflare-terraform-biely-dev -w) terraform -chdir=infra"
   },
   "dependencies": {
     "next": "16.4.6",

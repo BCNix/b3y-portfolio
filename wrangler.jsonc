@@ -3,6 +3,7 @@
   "name": "biely-dev",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-19",
+  "routes": [{ "pattern": "biely.dev", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
